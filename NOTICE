@@ -1,0 +1,43 @@
+betterprivacy-schild
+Copyright 2026 the betterprivacy-schild authors
+
+Code is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The name "BetterPrivacy" and the BetterPrivacy logo (static/icons/) are not covered by that licence. Section 6 of the
+Apache License grants no permission to use them. A modified version that is given to others needs its own name
+and icon.
+
+This product includes and builds on the following work.
+
+Tarnkappe (betterprivacy-tarnkappe), Apache License 2.0
+  https://github.com/ncserny/betterprivacy-tarnkappe
+  Copyright 2026 the betterprivacy-tarnkappe authors
+  src/tarnkappe/ is a JavaScript port of its tokeniser, features, rules and detector. src/tarnkappe/patterns.json
+  holds its regular expressions and word lists. test/fixtures/expected.json holds its results on its hand-written
+  challenge set (eval/challenge_v1.txt; all people, companies and numbers in it are invented) and on strings from
+  its tests.
+
+Tarnkappe model files, not stored in this repository
+  `npm run assets` downloads them into assets/, and the built extension contains them:
+  - tagger.int8.onnx: model weights, Creative Commons Attribution-ShareAlike 4.0 International
+    (assets/MODEL-LICENSE.txt). Training-data credits: assets/MODEL-NOTICE.txt.
+  - vectors.bin: converted, without changing a value, from Tarnkappe's vectors.npz, which is derived from the word
+    vectors Explosion publishes as CC0 with spaCy's en_core_web_md, de_core_news_md, fr_core_news_md and
+    es_core_news_md packages. Details: assets/MODEL-NOTICE.txt.
+  - first_names.txt: first names sampled from the Faker library (MIT License) and listed in Tarnkappe.
+
+ONNX Runtime Web (onnxruntime-web), MIT License
+  https://github.com/microsoft/onnxruntime
+  Copyright (c) Microsoft Corporation
+
+libphonenumber-js, MIT License
+  https://gitlab.com/catamphetamine/libphonenumber-js
+  Copyright (c) 2016 @catamphetamine
+  It contains metadata and ported code from Google's libphonenumber, Apache License 2.0,
+  https://github.com/google/libphonenumber
+  The national-prefix check in src/tarnkappe/phone.js follows isNationalPrefixPresentIfRequired in both.
+
+cyrb53 string hash (src/tarnkappe/hash.js) by bryc, public domain
+  https://github.com/bryc/code/blob/master/jshash/experimental/cyrb53.js
+
+The full licence texts of the bundled libraries are in THIRD-PARTY-LICENSES.txt.

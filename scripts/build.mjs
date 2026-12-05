@@ -23,6 +23,9 @@ await build({ ...common, entryPoints: { content: join(ROOT, "src/content.js") },
 cpSync(join(ROOT, "static"), OUT, { recursive: true });
 cpSync(join(ROOT, "assets"), join(OUT, "assets"), { recursive: true });
 for (const f of ["src/offscreen.html", "src/ui/popup.html", "src/ui/popup.css", "src/gpc.js"]) cpSync(join(ROOT, f), join(OUT, f.split("/").at(-1)));
+// licences travel with the extension: Apache 2.0 for the code, MIT for the bundled libraries, CC BY-SA 4.0 for the
+// model weights (in assets/)
+for (const f of ["LICENSE", "NOTICE", "THIRD-PARTY-LICENSES.txt"]) cpSync(join(ROOT, f), join(OUT, f.includes(".") ? f : f + ".txt"));
 // the ONNX runtime's WebAssembly binary and its loader, which the runtime imports from ort/ at start
 mkdirSync(join(OUT, "ort"));
 for (const f of ["ort-wasm-simd-threaded.wasm", "ort-wasm-simd-threaded.mjs"]) {

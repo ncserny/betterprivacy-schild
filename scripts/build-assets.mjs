@@ -27,7 +27,8 @@ if (!src) {
 const model = join(src, "tarnkappe", "model");
 mkdirSync(OUT, { recursive: true });
 for (const f of ["tagger.int8.onnx", "first_names.txt", "thresholds.json"]) copyFileSync(join(model, f), join(OUT, f));
-copyFileSync(join(model, "LICENSE"), join(OUT, "MODEL-LICENSE.txt"));
+copyFileSync(join(model, "LICENSE"), join(OUT, "MODEL-LICENSE.txt"));   // CC BY-SA 4.0, for the weights
+copyFileSync(join(src, "NOTICE"), join(OUT, "MODEL-NOTICE.txt"));        // training-data and word-vector credits
 
 /** One array from a .npy file (little-endian, C order). */
 function npy(buf) {

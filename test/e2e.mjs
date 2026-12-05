@@ -26,6 +26,7 @@ const context = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir()
   channel: "chromium",
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
   viewport: { width: 900, height: 800 },
+  deviceScaleFactor: shots ? 2 : 1,
 });
 const worker = context.serviceWorkers()[0] || await context.waitForEvent("serviceworker");
 const extensionId = new URL(worker.url()).host;

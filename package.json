@@ -1,0 +1,21 @@
+{
+  "name": "betterprivacy-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BetterPrivacy browser extension: hides personal data before you paste it into an AI chat. Runs the Tarnkappe model locally.",
+  "scripts": {
+    "assets": "node scripts/build-assets.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/parity.test.mjs",
+    "test:e2e": "node scripts/build.mjs --test && node test/e2e.mjs"
+  },
+  "dependencies": {
+    "libphonenumber-js": "^1.11.0",
+    "onnxruntime-web": "^1.20.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "fflate": "^0.8.2"
+  }
+}

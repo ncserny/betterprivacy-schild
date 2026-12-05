@@ -1,0 +1,110 @@
+{
+  "extName": {
+    "message": "BetterPrivacy: hide personal data in AI chats"
+  },
+  "extDescription": {
+    "message": "Hides names, addresses, phone numbers and other personal data before you paste text into ChatGPT, Claude or Gemini. Runs locally."
+  },
+  "mainToggle": {
+    "message": "Hide personal data when I paste"
+  },
+  "mainToggleHint": {
+    "message": "In ChatGPT, Claude, Gemini, Copilot and other AI chats"
+  },
+  "stat": {
+    "message": "$1 personal details hidden so far"
+  },
+  "whatToHide": {
+    "message": "What to hide"
+  },
+  "group_names": {
+    "message": "Names"
+  },
+  "group_contact": {
+    "message": "Email and phone"
+  },
+  "group_addresses": {
+    "message": "Street and postcode"
+  },
+  "group_numbers": {
+    "message": "Bank, card and ID numbers"
+  },
+  "group_companies": {
+    "message": "Companies"
+  },
+  "group_places": {
+    "message": "Cities and countries"
+  },
+  "tryIt": {
+    "message": "Try it"
+  },
+  "tryPlaceholder": {
+    "message": "Paste or type some text…"
+  },
+  "tryButton": {
+    "message": "Hide personal data"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "nothingFound": {
+    "message": "No personal data found."
+  },
+  "allSites": {
+    "message": "On all websites"
+  },
+  "gpcToggle": {
+    "message": "Tell sites not to sell or share my data"
+  },
+  "gpcHint": {
+    "message": "Sends the Global Privacy Control signal"
+  },
+  "linksToggle": {
+    "message": "Remove tracking codes from links"
+  },
+  "linksHint": {
+    "message": "Strips utm_, fbclid, gclid and similar from addresses"
+  },
+  "allSitesNote": {
+    "message": "Chrome will ask for access to all sites. The extension uses it only for these two switches."
+  },
+  "local": {
+    "message": "Everything runs on this device. The text you paste is never sent to us."
+  },
+  "scanLink": {
+    "message": "See where your data is public"
+  },
+  "sourceLink": {
+    "message": "Open source"
+  },
+  "checking": {
+    "message": "Checking for personal data…"
+  },
+  "failed": {
+    "message": "BetterPrivacy could not check this text, so it was pasted unchanged."
+  },
+  "tooLong": {
+    "message": "This text is too long to check, so it was pasted unchanged."
+  },
+  "hidOne": {
+    "message": "1 personal detail hidden"
+  },
+  "hidMany": {
+    "message": "$1 personal details hidden"
+  },
+  "undo": {
+    "message": "Paste original"
+  },
+  "undone": {
+    "message": "Original text pasted."
+  },
+  "pasteAgain": {
+    "message": "Paste again to insert the original text."
+  },
+  "close": {
+    "message": "Close"
+  }
+}

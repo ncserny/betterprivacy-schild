@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BetterPrivacy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/48.png" alt="" width="28" height="28">
+    <h1>BetterPrivacy</h1>
+  </header>
+
+  <section>
+    <label class="switch main">
+      <span><strong data-i18n="mainToggle"></strong><small data-i18n="mainToggleHint"></small></span>
+      <input type="checkbox" id="enabled">
+    </label>
+    <p class="stat" id="stat"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="whatToHide"></h2>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="tryIt"></h2>
+    <textarea id="try-in" rows="3"></textarea>
+    <button id="try-run" data-i18n="tryButton"></button>
+    <pre id="try-out" hidden></pre>
+    <button id="try-copy" class="quiet" hidden data-i18n="copy"></button>
+  </section>
+
+  <section>
+    <h2 data-i18n="allSites"></h2>
+    <label class="switch">
+      <span><strong data-i18n="gpcToggle"></strong><small data-i18n="gpcHint"></small></span>
+      <input type="checkbox" id="gpc">
+    </label>
+    <label class="switch">
+      <span><strong data-i18n="linksToggle"></strong><small data-i18n="linksHint"></small></span>
+      <input type="checkbox" id="links">
+    </label>
+    <p class="note" data-i18n="allSitesNote"></p>
+  </section>
+
+  <footer>
+    <p data-i18n="local"></p>
+    <p><a id="scan" target="_blank" rel="noopener" data-i18n="scanLink"></a> · <a id="source" target="_blank" rel="noopener" data-i18n="sourceLink"></a></p>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

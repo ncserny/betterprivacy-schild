@@ -1,0 +1,110 @@
+{
+  "extName": {
+    "message": "BetterPrivacy: persönliche Daten in KI-Chats verbergen"
+  },
+  "extDescription": {
+    "message": "Verbirgt Namen, Adressen und Telefonnummern, bevor Sie Text in ChatGPT, Claude oder Gemini einfügen. Läuft lokal im Browser."
+  },
+  "mainToggle": {
+    "message": "Persönliche Daten beim Einfügen verbergen"
+  },
+  "mainToggleHint": {
+    "message": "In ChatGPT, Claude, Gemini, Copilot und anderen KI-Chats"
+  },
+  "stat": {
+    "message": "Bisher $1 persönliche Angaben verborgen"
+  },
+  "whatToHide": {
+    "message": "Was verborgen wird"
+  },
+  "group_names": {
+    "message": "Namen"
+  },
+  "group_contact": {
+    "message": "E-Mail und Telefon"
+  },
+  "group_addresses": {
+    "message": "Straße und Postleitzahl"
+  },
+  "group_numbers": {
+    "message": "Konto-, Karten- und Ausweisnummern"
+  },
+  "group_companies": {
+    "message": "Unternehmen"
+  },
+  "group_places": {
+    "message": "Städte und Länder"
+  },
+  "tryIt": {
+    "message": "Ausprobieren"
+  },
+  "tryPlaceholder": {
+    "message": "Text einfügen oder eingeben …"
+  },
+  "tryButton": {
+    "message": "Persönliche Daten verbergen"
+  },
+  "copy": {
+    "message": "Kopieren"
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
+  "nothingFound": {
+    "message": "Keine persönlichen Daten gefunden."
+  },
+  "allSites": {
+    "message": "Auf allen Websites"
+  },
+  "gpcToggle": {
+    "message": "Websites mitteilen, meine Daten nicht zu verkaufen oder weiterzugeben"
+  },
+  "gpcHint": {
+    "message": "Sendet das Signal „Global Privacy Control“"
+  },
+  "linksToggle": {
+    "message": "Tracking-Codes aus Links entfernen"
+  },
+  "linksHint": {
+    "message": "Entfernt utm_, fbclid, gclid und Ähnliches aus Adressen"
+  },
+  "allSitesNote": {
+    "message": "Chrome fragt nach Zugriff auf alle Websites. Die Erweiterung nutzt ihn nur für diese beiden Schalter."
+  },
+  "local": {
+    "message": "Alles läuft auf diesem Gerät. Der eingefügte Text wird nie an uns gesendet."
+  },
+  "scanLink": {
+    "message": "Sehen, wo Ihre Daten öffentlich sind"
+  },
+  "sourceLink": {
+    "message": "Open Source"
+  },
+  "checking": {
+    "message": "Suche nach persönlichen Daten …"
+  },
+  "failed": {
+    "message": "BetterPrivacy konnte diesen Text nicht prüfen. Er wurde unverändert eingefügt."
+  },
+  "tooLong": {
+    "message": "Dieser Text ist zu lang für die Prüfung. Er wurde unverändert eingefügt."
+  },
+  "hidOne": {
+    "message": "1 persönliche Angabe verborgen"
+  },
+  "hidMany": {
+    "message": "$1 persönliche Angaben verborgen"
+  },
+  "undo": {
+    "message": "Original einfügen"
+  },
+  "undone": {
+    "message": "Originaltext eingefügt."
+  },
+  "pasteAgain": {
+    "message": "Fügen Sie erneut ein, um den Originaltext einzusetzen."
+  },
+  "close": {
+    "message": "Schließen"
+  }
+}

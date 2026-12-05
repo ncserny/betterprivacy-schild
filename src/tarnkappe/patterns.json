@@ -1,0 +1,351 @@
+{
+ "const": {
+  "LEGAL": "(?:GmbH\\s*&\\s*Co\\.?\\s*KGaA|GmbH\\s*&\\s*Co\\.?\\s*KG|gGmbH|GmbH|GMBH|mbH|gUG|UG\\s*\\(haftungsbeschränkt\\)|UG|GUG|AG|KGaA|KG|OHG|SE|e\\.\\s?V\\.|e\\.\\s?K\\.|eG|GbR|Inc\\.?|INC\\.?|LLC|L\\.L\\.C\\.|Ltd\\.?|LTD\\.?|Limited|LIMITED|LLP|L\\.P\\.|LP|PLC|plc|Corp\\.?|CORP\\.?|Corporation|CORPORATION|S\\.A\\.U?|SA\\.?|S\\.p\\.A\\.|SpA|SPA|S\\.a\\.?\\s?r\\.l\\.|S\\.à\\s?r\\.l\\.|SAS|S\\.A\\.S\\.|SARL|SRL|S\\.r\\.l\\.|S\\.L\\.U?\\.?|SLU?|SASU|S\\.A\\.S\\.U\\.|EURL|E\\.U\\.R\\.L\\.|SNC|S\\.N\\.C\\.|SCI|S\\.C\\.I\\.|SCOP|SCP|SELARL|SELAS|Sàrl|SÀRL|SPRL|S\\.P\\.R\\.L\\.|SPRLU|SRL|SCRL|S\\.C\\.R\\.L\\.|SCRI|SCS|SComm|ASBL|A\\.S\\.B\\.L\\.|AISBL|VZW|V\\.Z\\.W\\.|BVBA|CommV|S\\.L\\.L\\.|SLL|S\\.L\\.N\\.E\\.|SLNE|S\\.\\s?Coop\\.?(?:\\s?And\\.)?|Soc\\.\\s?Coop\\.|S\\.C\\.P\\.|S\\.C\\.|S\\.R\\.L\\.|y\\s+C[íi]a\\.?|B\\.V\\.|BV|N\\.V\\.|NV|C\\.V\\.|AB|Oy|ApS|A/S|AS|ASA|Sp\\.\\s?z\\s?o\\.o\\.)",
+  "MAX_CHARS": 20,
+  "MAX_TOKENS": 320,
+  "PHONE_REGIONS": [
+   "DE",
+   "AT",
+   "CH",
+   "GB",
+   "US",
+   "FR",
+   "ES",
+   "BE"
+  ],
+  "TYPES": [
+   "PERSON",
+   "ORG",
+   "LOCATION",
+   "STREET",
+   "ZIP",
+   "EMAIL",
+   "PHONE"
+  ],
+  "WORD_BUCKETS": 30000
+ },
+ "re": {
+  "AHV_RE": {
+   "ignoreCase": false,
+   "source": "(?<![\\w.])756[.]?\\d{4}[.]?\\d{4}[.]?\\d{2}(?![\\w.])"
+  },
+  "BCE_CUE": {
+   "ignoreCase": true,
+   "source": "(?i)(?:entreprise|BCE|KBO|TVA|BTW|VAT|RPM|RPR|ondernemingsnummer|onderneming)\\W{0,6}(?:n[°o]\\s*)?:?\\s*$"
+  },
+  "BCE_RE": {
+   "ignoreCase": false,
+   "source": "(?<![\\w.])(?:BE\\s?)?[01]?\\d{3}[ .]?\\d{3}[ .]?\\d{3}(?!\\w|\\.\\d)"
+  },
+  "CARD_RE": {
+   "ignoreCase": false,
+   "source": "(?<!\\d )(?<![\\w.])[1-9](?:[ -]?\\d){12,18}\\b"
+  },
+  "COMPANY": {
+   "ignoreCase": false,
+   "source": "(?<![\\w@.-])((?:(?!(?:GmbH\\s*&\\s*Co\\.?\\s*KGaA|GmbH\\s*&\\s*Co\\.?\\s*KG|gGmbH|GmbH|GMBH|mbH|gUG|UG\\s*\\(haftungsbeschränkt\\)|UG|GUG|AG|KGaA|KG|OHG|SE|e\\.\\s?V\\.|e\\.\\s?K\\.|eG|GbR|Inc\\.?|INC\\.?|LLC|L\\.L\\.C\\.|Ltd\\.?|LTD\\.?|Limited|LIMITED|LLP|L\\.P\\.|LP|PLC|plc|Corp\\.?|CORP\\.?|Corporation|CORPORATION|S\\.A\\.U?|SA\\.?|S\\.p\\.A\\.|SpA|SPA|S\\.a\\.?\\s?r\\.l\\.|S\\.à\\s?r\\.l\\.|SAS|S\\.A\\.S\\.|SARL|SRL|S\\.r\\.l\\.|S\\.L\\.U?\\.?|SLU?|SASU|S\\.A\\.S\\.U\\.|EURL|E\\.U\\.R\\.L\\.|SNC|S\\.N\\.C\\.|SCI|S\\.C\\.I\\.|SCOP|SCP|SELARL|SELAS|Sàrl|SÀRL|SPRL|S\\.P\\.R\\.L\\.|SPRLU|SRL|SCRL|S\\.C\\.R\\.L\\.|SCRI|SCS|SComm|ASBL|A\\.S\\.B\\.L\\.|AISBL|VZW|V\\.Z\\.W\\.|BVBA|CommV|S\\.L\\.L\\.|SLL|S\\.L\\.N\\.E\\.|SLNE|S\\.\\s?Coop\\.?(?:\\s?And\\.)?|Soc\\.\\s?Coop\\.|S\\.C\\.P\\.|S\\.C\\.|S\\.R\\.L\\.|y\\s+C[íi]a\\.?|B\\.V\\.|BV|N\\.V\\.|NV|C\\.V\\.|AB|Oy|ApS|A/S|AS|ASA|Sp\\.\\s?z\\s?o\\.o\\.)(?![\\w-]))[A-ZÀ-ÖØ-Þ0-9][\\w&+'’-]*(?:\\.[\\w&+'’-]+)*[ \\t]+(?:&[ \\t]+)?){0,4}(?:(?!(?:GmbH\\s*&\\s*Co\\.?\\s*KGaA|GmbH\\s*&\\s*Co\\.?\\s*KG|gGmbH|GmbH|GMBH|mbH|gUG|UG\\s*\\(haftungsbeschränkt\\)|UG|GUG|AG|KGaA|KG|OHG|SE|e\\.\\s?V\\.|e\\.\\s?K\\.|eG|GbR|Inc\\.?|INC\\.?|LLC|L\\.L\\.C\\.|Ltd\\.?|LTD\\.?|Limited|LIMITED|LLP|L\\.P\\.|LP|PLC|plc|Corp\\.?|CORP\\.?|Corporation|CORPORATION|S\\.A\\.U?|SA\\.?|S\\.p\\.A\\.|SpA|SPA|S\\.a\\.?\\s?r\\.l\\.|S\\.à\\s?r\\.l\\.|SAS|S\\.A\\.S\\.|SARL|SRL|S\\.r\\.l\\.|S\\.L\\.U?\\.?|SLU?|SASU|S\\.A\\.S\\.U\\.|EURL|E\\.U\\.R\\.L\\.|SNC|S\\.N\\.C\\.|SCI|S\\.C\\.I\\.|SCOP|SCP|SELARL|SELAS|Sàrl|SÀRL|SPRL|S\\.P\\.R\\.L\\.|SPRLU|SRL|SCRL|S\\.C\\.R\\.L\\.|SCRI|SCS|SComm|ASBL|A\\.S\\.B\\.L\\.|AISBL|VZW|V\\.Z\\.W\\.|BVBA|CommV|S\\.L\\.L\\.|SLL|S\\.L\\.N\\.E\\.|SLNE|S\\.\\s?Coop\\.?(?:\\s?And\\.)?|Soc\\.\\s?Coop\\.|S\\.C\\.P\\.|S\\.C\\.|S\\.R\\.L\\.|y\\s+C[íi]a\\.?|B\\.V\\.|BV|N\\.V\\.|NV|C\\.V\\.|AB|Oy|ApS|A/S|AS|ASA|Sp\\.\\s?z\\s?o\\.o\\.)(?![\\w-]))[a-zß-öø-ÿ][\\w&+'’-]*(?:\\.[\\w&+'’-]+)*[ \\t]+)?(?:(?!(?:GmbH\\s*&\\s*Co\\.?\\s*KGaA|GmbH\\s*&\\s*Co\\.?\\s*KG|gGmbH|GmbH|GMBH|mbH|gUG|UG\\s*\\(haftungsbeschränkt\\)|UG|GUG|AG|KGaA|KG|OHG|SE|e\\.\\s?V\\.|e\\.\\s?K\\.|eG|GbR|Inc\\.?|INC\\.?|LLC|L\\.L\\.C\\.|Ltd\\.?|LTD\\.?|Limited|LIMITED|LLP|L\\.P\\.|LP|PLC|plc|Corp\\.?|CORP\\.?|Corporation|CORPORATION|S\\.A\\.U?|SA\\.?|S\\.p\\.A\\.|SpA|SPA|S\\.a\\.?\\s?r\\.l\\.|S\\.à\\s?r\\.l\\.|SAS|S\\.A\\.S\\.|SARL|SRL|S\\.r\\.l\\.|S\\.L\\.U?\\.?|SLU?|SASU|S\\.A\\.S\\.U\\.|EURL|E\\.U\\.R\\.L\\.|SNC|S\\.N\\.C\\.|SCI|S\\.C\\.I\\.|SCOP|SCP|SELARL|SELAS|Sàrl|SÀRL|SPRL|S\\.P\\.R\\.L\\.|SPRLU|SRL|SCRL|S\\.C\\.R\\.L\\.|SCRI|SCS|SComm|ASBL|A\\.S\\.B\\.L\\.|AISBL|VZW|V\\.Z\\.W\\.|BVBA|CommV|S\\.L\\.L\\.|SLL|S\\.L\\.N\\.E\\.|SLNE|S\\.\\s?Coop\\.?(?:\\s?And\\.)?|Soc\\.\\s?Coop\\.|S\\.C\\.P\\.|S\\.C\\.|S\\.R\\.L\\.|y\\s+C[íi]a\\.?|B\\.V\\.|BV|N\\.V\\.|NV|C\\.V\\.|AB|Oy|ApS|A/S|AS|ASA|Sp\\.\\s?z\\s?o\\.o\\.)(?![\\w-]))[A-ZÀ-ÖØ-Þ0-9][\\w&+'’-]*(?:\\.[\\w&+'’-]+)*|(?!(?:GmbH\\s*&\\s*Co\\.?\\s*KGaA|GmbH\\s*&\\s*Co\\.?\\s*KG|gGmbH|GmbH|GMBH|mbH|gUG|UG\\s*\\(haftungsbeschränkt\\)|UG|GUG|AG|KGaA|KG|OHG|SE|e\\.\\s?V\\.|e\\.\\s?K\\.|eG|GbR|Inc\\.?|INC\\.?|LLC|L\\.L\\.C\\.|Ltd\\.?|LTD\\.?|Limited|LIMITED|LLP|L\\.P\\.|LP|PLC|plc|Corp\\.?|CORP\\.?|Corporation|CORPORATION|S\\.A\\.U?|SA\\.?|S\\.p\\.A\\.|SpA|SPA|S\\.a\\.?\\s?r\\.l\\.|S\\.à\\s?r\\.l\\.|SAS|S\\.A\\.S\\.|SARL|SRL|S\\.r\\.l\\.|S\\.L\\.U?\\.?|SLU?|SASU|S\\.A\\.S\\.U\\.|EURL|E\\.U\\.R\\.L\\.|SNC|S\\.N\\.C\\.|SCI|S\\.C\\.I\\.|SCOP|SCP|SELARL|SELAS|Sàrl|SÀRL|SPRL|S\\.P\\.R\\.L\\.|SPRLU|SRL|SCRL|S\\.C\\.R\\.L\\.|SCRI|SCS|SComm|ASBL|A\\.S\\.B\\.L\\.|AISBL|VZW|V\\.Z\\.W\\.|BVBA|CommV|S\\.L\\.L\\.|SLL|S\\.L\\.N\\.E\\.|SLNE|S\\.\\s?Coop\\.?(?:\\s?And\\.)?|Soc\\.\\s?Coop\\.|S\\.C\\.P\\.|S\\.C\\.|S\\.R\\.L\\.|y\\s+C[íi]a\\.?|B\\.V\\.|BV|N\\.V\\.|NV|C\\.V\\.|AB|Oy|ApS|A/S|AS|ASA|Sp\\.\\s?z\\s?o\\.o\\.)(?![\\w-]))[a-zß-öø-ÿ][\\w&+'’-]*(?:\\.[\\w&+'’-]+)*))[ \\t]*,?[ \\t]+(?:GmbH\\s*&\\s*Co\\.?\\s*KGaA|GmbH\\s*&\\s*Co\\.?\\s*KG|gGmbH|GmbH|GMBH|mbH|gUG|UG\\s*\\(haftungsbeschränkt\\)|UG|GUG|AG|KGaA|KG|OHG|SE|e\\.\\s?V\\.|e\\.\\s?K\\.|eG|GbR|Inc\\.?|INC\\.?|LLC|L\\.L\\.C\\.|Ltd\\.?|LTD\\.?|Limited|LIMITED|LLP|L\\.P\\.|LP|PLC|plc|Corp\\.?|CORP\\.?|Corporation|CORPORATION|S\\.A\\.U?|SA\\.?|S\\.p\\.A\\.|SpA|SPA|S\\.a\\.?\\s?r\\.l\\.|S\\.à\\s?r\\.l\\.|SAS|S\\.A\\.S\\.|SARL|SRL|S\\.r\\.l\\.|S\\.L\\.U?\\.?|SLU?|SASU|S\\.A\\.S\\.U\\.|EURL|E\\.U\\.R\\.L\\.|SNC|S\\.N\\.C\\.|SCI|S\\.C\\.I\\.|SCOP|SCP|SELARL|SELAS|Sàrl|SÀRL|SPRL|S\\.P\\.R\\.L\\.|SPRLU|SRL|SCRL|S\\.C\\.R\\.L\\.|SCRI|SCS|SComm|ASBL|A\\.S\\.B\\.L\\.|AISBL|VZW|V\\.Z\\.W\\.|BVBA|CommV|S\\.L\\.L\\.|SLL|S\\.L\\.N\\.E\\.|SLNE|S\\.\\s?Coop\\.?(?:\\s?And\\.)?|Soc\\.\\s?Coop\\.|S\\.C\\.P\\.|S\\.C\\.|S\\.R\\.L\\.|y\\s+C[íi]a\\.?|B\\.V\\.|BV|N\\.V\\.|NV|C\\.V\\.|AB|Oy|ApS|A/S|AS|ASA|Sp\\.\\s?z\\s?o\\.o\\.)(?![\\w-])"
+  },
+  "DNI_RE": {
+   "ignoreCase": false,
+   "source": "(?<![\\w-])(?:\\d{8}|[XYZ][- ]?\\d{7})[- ]?[A-HJ-NP-TV-Z](?![\\w-])"
+  },
+  "EMAIL_RE": {
+   "ignoreCase": false,
+   "source": "[A-Za-z0-9._%+\\-]+@[A-Za-z0-9\\-]+(?:\\.[A-Za-z0-9\\-]+)*\\.[A-Za-z]{2,}"
+  },
+  "EMPLOYER_BEFORE": {
+   "ignoreCase": true,
+   "source": "(?i)(?:\\b(?:director|manager|head|engineer|developer|officer|founder|co-founder|partner|ceo|cto|cfo|coo|vp|president|consultant|advisor|adviser|lead|analyst|designer|intern|architect|scientist|strategist|geschäftsführer\\w*|leiter\\w*|berater\\w*|mitarbeiter\\w*|entwickler\\w*|gründer\\w*|vorstand\\w*|partnerin)(?:[ \\t]+(?:of|for|für)[ \\t]+[\\w&\\- ]{1,40})?|\\b(?:work|works|working|worked|employed|job|stint|internship|career|years))[ \\t]+(?:at|bei|@)[ \\t]+$"
+  },
+  "GAP": {
+   "ignoreCase": false,
+   "source": "^[\\s,;|·\\-\\\"'()]{0,4}$"
+  },
+  "GAP_CODE": {
+   "ignoreCase": false,
+   "source": "^[\\s,;|·]{0,3}(?:[A-Z]{2,3}|nan)?[\\s,;|·]{0,3}$"
+  },
+  "IBAN_RE": {
+   "ignoreCase": false,
+   "source": "\\b[A-Z]{2}\\d{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,3})?\\b"
+  },
+  "IPV4_RE": {
+   "ignoreCase": false,
+   "source": "\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b"
+  },
+  "NIR_RE": {
+   "ignoreCase": false,
+   "source": "(?<![\\w+])[12][ .]?\\d{2}[ .]?(?:0[1-9]|1[0-2]|[2-9]\\d)[ .]?(?:\\d{2}|2[AB])[ .]?\\d{3}[ .]?\\d{3}[ .]?\\d{2}(?!\\w)"
+  },
+  "NRN_CUE": {
+   "ignoreCase": true,
+   "source": "(?i)(?:registre national|n[°o]\\s*national|NISS|INSZ|rijksregister|num[ée]ro national)\\D{0,12}$"
+  },
+  "NRN_RE": {
+   "ignoreCase": false,
+   "source": "(?<![\\w+.])\\d{2}([.]?)\\d{2}\\1\\d{2}[- .]?\\d{3}[.]?\\d{2}(?![\\w.])"
+  },
+  "PHONE2_RE": {
+   "ignoreCase": false,
+   "source": "(?<!\\d )(?<![\\w.\\-])(?:\\(\\d{2,5}\\)\\s?\\d{3,4}|\\d{3}[-.]\\d{3})[-.\\s]\\d{4}(?:\\s?(?:x|ext\\.?)\\s?\\d{1,5})?(?![\\w\\-])"
+  },
+  "PHONE3_RE": {
+   "ignoreCase": false,
+   "source": "(?<![\\w.\\-/])\\+?\\(?\\d[\\d\\s().\\-/]{5,20}\\d(?![\\w\\-/])"
+  },
+  "PHONE_AFTER": {
+   "ignoreCase": true,
+   "source": "(?i)^\\s*-?\\s*(?:office|fax|mobile|cell|home|work|tel|büro|privat)\\b"
+  },
+  "PHONE_BEFORE": {
+   "ignoreCase": true,
+   "source": "(?i)(?:call(?: me)?(?: on| at)?|phone|tel\\.?|telefon|telephone|mobile?|mobil|handy|cell|fax|whats\\s?app|ruf(?:nummer)?|anrufen|erreichbar unter|contact(?: me)? (?:on|at)|appel(?:ez|er|le)(?:[- ]moi| nous)?(?: au)?|joindre au|fixe|ligne directe|num[ée]ro(?: de t[ée]l[ée]phone)?|ll[áa]m(?:a|e|enos|ame|anos)(?: al)?|llamar al|whatsapp al|n[úu]mero(?: de tel[ée]fono)?|tfno\\.?|telf\\.?|number|nummer|nr\\.|contact|kontakt|customer (?:care|service|support)|support|hotline|helpline|service client|t[ée]l[ée]phone|t[ée]l\\.?|telefono|tel[ée]fono|telefone|tlf\\.?|puhelin|m[óo]vil|cellulare|portable|reach (?:us|me|the office|our office) at|ring(?: me| us)?(?: on| at)?)\\s*[:#\\[(]?\\s*$"
+  },
+  "PHONE_RE": {
+   "ignoreCase": false,
+   "source": "(?<!\\d )(?<![\\w.])(?:\\+|00)\\d{1,3}[\\s\\-/.]?(?:\\(?\\d{1,5}\\)?[\\s\\-/.]?){2,5}\\d{2,4}(?:\\s?(?:x|ext\\.?)\\s?\\d{1,5})?(?!\\w)"
+  },
+  "SIREN_AFTER": {
+   "ignoreCase": false,
+   "source": "^\\s*(?:R\\.?\\s?C\\.?\\s?S\\.?|RM)\\b"
+  },
+  "SIREN_CUE": {
+   "ignoreCase": true,
+   "source": "(?i)(?:SIREN|SIRET|R\\.?\\s?C\\.?\\s?S\\.?(?:\\s+[\\w' -]{2,30}?)?|immatricul\\w*|RM|r[ée]pertoire des m[ée]tiers)\\W{0,6}(?:n[°o]\\s*)?:?\\s*$"
+  },
+  "SIREN_RE": {
+   "ignoreCase": false,
+   "source": "(?<![\\w.])\\d{3}[ .]?\\d{3}[ .]?\\d{3}(?:[ .]?\\d{5})?(?!\\w|\\.\\d)"
+  },
+  "STREETISH": {
+   "ignoreCase": true,
+   "source": "(?i)(?:stra(?:ß|ss)e|str\\.|gasse|weg|platz|allee|zeile|ufer|damm|ring|steig|chaussee|kai|street|st\\.|avenue|ave\\.?|road|rd\\.?|lane|boulevard|blvd\\.?|drive|dr\\.?)(?:\\s+\\d+\\w?(?:/\\d+)?)?$"
+  },
+  "STREET_FIRST": {
+   "ignoreCase": true,
+   "source": "(?i)^(?:\\d+\\s*(?:bis|ter)?,?\\s+)?(?:(?:rue|boulevard|bd|allée|chemin|ch\\.|impasse|quai|chaussée|drève|rte|calle|c/|avenida|avda\\.?|paseo|carretera|ctra\\.?|camino|travesía|rambla|glorieta|callejón|pasaje|ronda)\\s+\\S|(?:avenue|av\\.|place|plaza|pza\\.?|route|cours|square|passage|clos)\\s+(?:de|du|des|del|de la|de los|de las|d')\\b)"
+  },
+  "TITLE_BEFORE": {
+   "ignoreCase": true,
+   "source": "(?i)(?:herr|frau|dr|prof|mr|mrs|ms|miss|sir|von|van|de)\\.?\\s+$|\\b(?i:monsieur|madame|mademoiselle|mme|mlle|ma[îi]tre|se[ñn]ora?|se[ñn]orita|sra|srta|do[ñn]a|dña|don)\\.?\\s+$|\\b(?:M|Me|Sr|D|Dª)\\.\\s+$"
+  },
+  "TITLE_MARK_BEFORE": {
+   "ignoreCase": false,
+   "source": "(?:\\b(?:M|Me|D|Dª)\\.|\\bdon|\\bdoña)\\s*$"
+  },
+  "TOKEN_RE": {
+   "ignoreCase": false,
+   "source": "\\w+|[^\\w\\s]|\\n+"
+  },
+  "USERNAME": {
+   "ignoreCase": false,
+   "source": "[a-z0-9]+(?:[-_.][a-z0-9]+)*"
+  },
+  "US_STATE": {
+   "ignoreCase": false,
+   "source": "\\b(?:A[LKZR]|C[AOT]|D[EC]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY]),?\\s$"
+  },
+  "YEAR": {
+   "ignoreCase": false,
+   "source": "1\\d{3}|20\\d\\d"
+  },
+  "ZIP_KEYWORD": {
+   "ignoreCase": false,
+   "source": "(?:PLZ|Postleitzahl|ZIP(?: code)?|Zip(?: code)?|zip(?: code)?|Postcode|postcode|Postal code|postal code|[Cc]ode postal|CP|C\\.P\\.|[Cc][óo]digo postal|[Cc][óo]d\\. postal)\\s*(?:[:#]|is|ist|lautet|est|es|=)?\\s*$"
+  },
+  "ZIP_MAYBE": {
+   "ignoreCase": false,
+   "source": "\\b(?:[A-Z]\\d{2}\\s?[A-Z0-9]{4}|\\d{4}\\s?[A-Z]{2}|\\d{4}-\\d{3}|\\d{2}-\\d{3}|\\d{3}\\s\\d{2}|\\d{2}\\.\\d{3}|\\d{5}|\\d{4}|\\d{3})\\b"
+  },
+  "ZIP_SURE": {
+   "ignoreCase": false,
+   "source": "\\b(?:[A-Z]{1,2}\\d[A-Z\\d]?\\s?\\d[A-Z]{2}|[A-Z]\\d[A-Z]\\s?\\d[A-Z]\\d|(?:D|DE|A|AT|CH|F|FR|B|BE|E|ES|NL|PL|DK|L)-\\d{4,5}|\\d{5}-\\d{4})\\b"
+  }
+ },
+ "sets": {
+  "CUT": [
+   "at",
+   "avec",
+   "bei",
+   "by",
+   "chez",
+   "con",
+   "depuis",
+   "desde",
+   "era",
+   "es",
+   "est",
+   "from",
+   "fue",
+   "is",
+   "ist",
+   "laut",
+   "según",
+   "seit",
+   "selon",
+   "since",
+   "versus",
+   "via",
+   "vs",
+   "war",
+   "was",
+   "with",
+   "zu",
+   "zum",
+   "zur",
+   "était"
+  ],
+  "LEADING": [
+   "a",
+   "als",
+   "am",
+   "an",
+   "and",
+   "at",
+   "auch",
+   "bei",
+   "by",
+   "das",
+   "dem",
+   "den",
+   "der",
+   "des",
+   "die",
+   "ein",
+   "eine",
+   "for",
+   "from",
+   "für",
+   "im",
+   "in",
+   "laut",
+   "mit",
+   "of",
+   "seit",
+   "since",
+   "the",
+   "und",
+   "vom",
+   "von",
+   "with",
+   "zum",
+   "zur"
+  ],
+  "LEADING_LOWER": [
+   "agence",
+   "agencia",
+   "al",
+   "au",
+   "aux",
+   "avec",
+   "cabinet",
+   "chez",
+   "compañía",
+   "con",
+   "de",
+   "del",
+   "du",
+   "el",
+   "empresa",
+   "en",
+   "entreprise",
+   "et",
+   "groupe",
+   "grupo",
+   "la",
+   "las",
+   "le",
+   "les",
+   "los",
+   "par",
+   "para",
+   "por",
+   "pour",
+   "según",
+   "selon",
+   "sociedad",
+   "société",
+   "un",
+   "una",
+   "une",
+   "y",
+   "à"
+  ],
+  "PARTICLES": [
+   "al",
+   "bin",
+   "da",
+   "de",
+   "del",
+   "della",
+   "den",
+   "der",
+   "des",
+   "di",
+   "dos",
+   "du",
+   "el",
+   "la",
+   "le",
+   "ten",
+   "van",
+   "von",
+   "zu"
+  ],
+  "RISKY": [
+   "AB",
+   "AG",
+   "AS",
+   "BV",
+   "LP",
+   "NV",
+   "Oy",
+   "S.C.",
+   "SA",
+   "SA.",
+   "SAS",
+   "SC",
+   "SCI",
+   "SCOP",
+   "SCP",
+   "SE",
+   "SL",
+   "SLL",
+   "SLU",
+   "SNC",
+   "SPA",
+   "SpA"
+  ],
+  "TITLES": [
+   "docteur",
+   "doña",
+   "dr",
+   "dra",
+   "dña",
+   "frau",
+   "herr",
+   "herrn",
+   "madam",
+   "madame",
+   "mademoiselle",
+   "maître",
+   "miss",
+   "mlle",
+   "mme",
+   "monsieur",
+   "mr",
+   "mrs",
+   "ms",
+   "mx",
+   "prof",
+   "señor",
+   "señora",
+   "señorita",
+   "sir",
+   "sr",
+   "sra",
+   "srta"
+  ]
+ },
+ "version": "0.8.2"
+}

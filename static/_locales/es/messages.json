@@ -1,0 +1,110 @@
+{
+  "extName": {
+    "message": "BetterPrivacy: oculta tus datos en los chats de IA"
+  },
+  "extDescription": {
+    "message": "Oculta nombres, direcciones y teléfonos antes de pegar un texto en ChatGPT, Claude o Gemini. Funciona en tu navegador."
+  },
+  "mainToggle": {
+    "message": "Ocultar datos personales al pegar"
+  },
+  "mainToggleHint": {
+    "message": "En ChatGPT, Claude, Gemini, Copilot y otros chats de IA"
+  },
+  "stat": {
+    "message": "$1 datos personales ocultados hasta ahora"
+  },
+  "whatToHide": {
+    "message": "Qué se oculta"
+  },
+  "group_names": {
+    "message": "Nombres"
+  },
+  "group_contact": {
+    "message": "Correo y teléfono"
+  },
+  "group_addresses": {
+    "message": "Calle y código postal"
+  },
+  "group_numbers": {
+    "message": "Números de cuenta, tarjeta e identidad"
+  },
+  "group_companies": {
+    "message": "Empresas"
+  },
+  "group_places": {
+    "message": "Ciudades y países"
+  },
+  "tryIt": {
+    "message": "Pruébalo"
+  },
+  "tryPlaceholder": {
+    "message": "Pega o escribe un texto…"
+  },
+  "tryButton": {
+    "message": "Ocultar datos personales"
+  },
+  "copy": {
+    "message": "Copiar"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "nothingFound": {
+    "message": "No se han encontrado datos personales."
+  },
+  "allSites": {
+    "message": "En todos los sitios web"
+  },
+  "gpcToggle": {
+    "message": "Pedir a los sitios que no vendan ni compartan mis datos"
+  },
+  "gpcHint": {
+    "message": "Envía la señal Global Privacy Control"
+  },
+  "linksToggle": {
+    "message": "Quitar los códigos de seguimiento de los enlaces"
+  },
+  "linksHint": {
+    "message": "Elimina utm_, fbclid, gclid y similares de las direcciones"
+  },
+  "allSitesNote": {
+    "message": "Chrome pedirá acceso a todos los sitios. La extensión solo lo usa para estas dos opciones."
+  },
+  "local": {
+    "message": "Todo funciona en este dispositivo. El texto que pegas nunca se nos envía."
+  },
+  "scanLink": {
+    "message": "Ver dónde son públicos tus datos"
+  },
+  "sourceLink": {
+    "message": "Código abierto"
+  },
+  "checking": {
+    "message": "Buscando datos personales…"
+  },
+  "failed": {
+    "message": "BetterPrivacy no ha podido revisar este texto. Se ha pegado sin cambios."
+  },
+  "tooLong": {
+    "message": "Este texto es demasiado largo para revisarlo. Se ha pegado sin cambios."
+  },
+  "hidOne": {
+    "message": "1 dato personal ocultado"
+  },
+  "hidMany": {
+    "message": "$1 datos personales ocultados"
+  },
+  "undo": {
+    "message": "Pegar el original"
+  },
+  "undone": {
+    "message": "Texto original pegado."
+  },
+  "pasteAgain": {
+    "message": "Vuelve a pegar para insertar el texto original."
+  },
+  "close": {
+    "message": "Cerrar"
+  }
+}

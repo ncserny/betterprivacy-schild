@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Paste test page</title>
+<style>body{font:16px system-ui;max-width:640px;margin:40px auto} textarea,[contenteditable]{display:block;width:100%;min-height:90px;border:1px solid #999;padding:8px;margin:8px 0 24px}</style>
+<h1>Paste test page</h1>
+<label>Textarea<textarea id="ta"></textarea></label>
+<p>Plain editable</p><div id="plain" contenteditable="true"></div>
+<p>Editor that handles pastes itself</p><div id="editor" contenteditable="true"></div>
+<label>Sign-in field<input id="login" type="email"></label>
+<script>
+  // what the page's own scripts get to see of each paste
+  window.seen = [];
+  document.addEventListener("paste", (e) => window.seen.push(e.clipboardData.getData("text/plain")));
+  // like ProseMirror or Lexical: takes the paste event and inserts the text itself
+  const editor = document.getElementById("editor");
+  editor.addEventListener("paste", (e) => {
+    e.preventDefault();
+    const p = document.createElement("p");
+    p.textContent = e.clipboardData.getData("text/plain");
+    editor.append(p);
+  });
+</script>

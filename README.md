@@ -1,4 +1,6 @@
-# BetterPrivacy browser extension
+# BetterPrivacy Schild
+
+The BetterPrivacy browser extension ("Schild" is German for shield).
 
 Hides personal data before it is pasted into an AI chat. When you paste text into ChatGPT, Claude, Gemini, Copilot
 and similar sites, the extension reads it with the [Tarnkappe](https://betterprivacy.me/open-source) model inside the
@@ -70,5 +72,5 @@ scripts, then `npm test`, and carry over any change in `tarnkappe/detect.py` and
 
 ## Licences
 
-Code as in the BetterPrivacy repository. The model files in `assets/` are from Tarnkappe: weights CC BY-SA 4.0
+No licence has been chosen for the code in this repository yet. The model files in `assets/` are from Tarnkappe: weights CC BY-SA 4.0
 (`assets/MODEL-LICENSE.txt`). ONNX Runtime Web and libphonenumber-js are MIT.

@@ -141,7 +141,7 @@
     "message": "Du bist angemeldet. Dein Tarif „$1“ hebt das Monatslimit nicht auf."
   },
   "limit": {
-    "message": "Die kostenlosen Nutzungen für diesen Monat sind aufgebraucht, der Text wurde unverändert eingefügt. Melde dich mit einem bezahlten BetterPrivacy-Tarif an, um weiterzumachen."
+    "message": "Die kostenlosen Nutzungen für diesen Monat sind aufgebraucht, der Text wurde unverändert eingefügt. Verbinde im Menü der Erweiterung einen bezahlten BetterPrivacy-Tarif, um weiterzumachen."
   },
   "rejected": {
     "message": "BetterPrivacy hat das nicht akzeptiert. Prüfe den Schlüssel oder melde dich neu an."

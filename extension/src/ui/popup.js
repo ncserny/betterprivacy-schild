@@ -77,6 +77,7 @@ function showAccount(a, note) {
   $("allowance-bar").max = a.free;
   $("allowance-bar").value = a.used;
   $("signed-out").hidden = a.connected;
+  $("sign-in").hidden = !a.signIn;                 // without sign-in, "Use an API key" is the way to connect
   $("signed-in").hidden = !a.connected;
   $("plans").hidden = a.gate === "paid";
   if (a.connected) $("key-row").hidden = true;

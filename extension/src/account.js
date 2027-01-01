@@ -55,6 +55,15 @@ const store = (patch) => chrome.storage.local.set(patch);
 
 // ---- sign-in ----
 
+/**
+ * Off until BetterPrivacy's website accepts this extension's redirect address
+ * (https://<extension id>.chromiumapp.org/callback): today it refuses it when the extension registers, so the
+ * button would only fail. That needs a fixed extension ID, allowed on the website. Until then an account is
+ * connected with an API key. While this is off the popup and the limit notice do not offer sign-in, and a sign-in
+ * asked for in any other way is refused. See docs/server-plan-endpoint.md.
+ */
+export const SIGN_IN_AVAILABLE = false;
+
 const base64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const random = () => base64url(crypto.getRandomValues(new Uint8Array(32)));
 
@@ -197,5 +206,5 @@ export async function used(details) {
 
 export async function summary() {
   const { state, credentials } = await load();
-  return { ...status(state), connected: Boolean(credentials) };
+  return { ...status(state), connected: Boolean(credentials), signIn: SIGN_IN_AVAILABLE };
 }

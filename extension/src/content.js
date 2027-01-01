@@ -91,7 +91,8 @@ async function check(el, text, data, at) {
     insert(el, data);
     if (res?.error === "limit") {
       // the free allowance is used up: the paste goes through as it is, and the notice says so
-      toast({ message: t("limit"), sticky: true, action: t("signIn"), onAction: () => { hideToast(); chrome.runtime.sendMessage({ type: "account", action: "signIn" }).catch(() => {}); } });
+      // sign-in is only offered while the extension has it; otherwise the notice points to the extension's menu
+      toast({ message: t("limit"), sticky: true, ...(res.signIn && { action: t("signIn"), onAction: () => { hideToast(); chrome.runtime.sendMessage({ type: "account", action: "signIn" }).catch(() => {}); } }) });
     } else {
       toast({ message: t("failed") });
     }

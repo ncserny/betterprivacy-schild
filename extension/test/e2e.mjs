@@ -105,7 +105,7 @@ await page.waitForFunction(() => document.getElementById("login").value === "lau
 ok("an <input> keeps what is pasted into it");
 
 // 7b. the free monthly allowance: three pastes were counted; once it is used up a paste goes through unchanged and
-// the notice offers to sign in; afterwards the count is put back so the checks below see a fresh month
+// the notice points to the extension's menu (sign-in is switched off); afterwards the count is put back so the checks below see a fresh month
 const month = new Date().toISOString().slice(0, 7);
 const stored = () => worker.evaluate(() => chrome.storage.local.get("account").then((s) => s.account));
 assert.deepEqual([(await stored()).period, (await stored()).used], [month, 3]);
@@ -114,12 +114,12 @@ await page.evaluate(() => { document.getElementById("ta").value = ""; document.q
 await copy(PASTE);
 await paste("#ta");
 await page.waitForFunction((t) => document.getElementById("ta").value === t, PASTE);
-assert.match(await notice(), /free uses are used up/);
-assert.equal(await page.evaluate(() => document.querySelector("[data-betterprivacy]").shadowRoot.querySelector("button").textContent), "Sign In…");
+assert.match(await notice(), /free uses are used up.*in the extension's menu/);
+assert.deepEqual(await page.evaluate(() => [...document.querySelector("[data-betterprivacy]").shadowRoot.querySelectorAll("button")].map((b) => b.textContent)), ["×"], "no sign-in button, only close");
 assert.equal((await stored()).used, 100);
 await worker.evaluate((period) => chrome.storage.local.set({ account: { period, used: 3, plan: "", paid: false, checked: 0 } }), month);
 await page.evaluate(() => { document.getElementById("ta").value = ""; document.querySelector("[data-betterprivacy]")?.remove(); });
-ok("when the free allowance is used up the paste is left unchanged and the notice offers to sign in");
+ok("when the free allowance is used up the paste is left unchanged and the notice says where to connect a plan");
 
 // 8. popup: try-it box, then switch the extension off
 const popup = await context.newPage();
@@ -134,7 +134,8 @@ assert.match(tried, /\[IBAN_1\]/);
 assert.match(tried, /\[STREET_1\], \[ZIP_1\] Köln/);
 assert.match(await popup.textContent("#stat"), /^6 /);
 assert.equal(await popup.textContent("#allowance"), "97 of 100 free uses left this month", "the try-it box is free");
-assert.ok(await popup.isVisible("#sign-in") && !(await popup.isVisible("#sign-out")));
+assert.ok(!(await popup.isVisible("#sign-in")), "sign-in is not offered while the website refuses the extension's redirect");
+assert.ok(await popup.isVisible("#key-toggle") && !(await popup.isVisible("#sign-out")));
 if (shots) await popup.screenshot({ path: join(shots, "popup.png"), fullPage: true });
 ok(`popup try-it box: ${tried}`);
 

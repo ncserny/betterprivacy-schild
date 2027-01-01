@@ -141,7 +141,7 @@
     "message": "Has iniciado sesión. Tu plan «$1» no elimina el límite mensual."
   },
   "limit": {
-    "message": "Has agotado los usos gratuitos de este mes, así que el texto se ha pegado sin cambios. Inicia sesión con un plan de pago de BetterPrivacy para continuar."
+    "message": "Has agotado los usos gratuitos de este mes, así que el texto se ha pegado sin cambios. Conecta un plan de pago de BetterPrivacy en el menú de la extensión para continuar."
   },
   "rejected": {
     "message": "BetterPrivacy no lo ha aceptado. Revisa la clave o vuelve a iniciar sesión."

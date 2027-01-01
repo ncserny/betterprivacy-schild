@@ -141,7 +141,7 @@
     "message": "Vous êtes connecté. Votre offre « $1 » ne supprime pas la limite mensuelle."
   },
   "limit": {
-    "message": "Les utilisations gratuites de ce mois sont épuisées : le texte a été collé tel quel. Connectez-vous avec une offre payante BetterPrivacy pour continuer."
+    "message": "Les utilisations gratuites de ce mois sont épuisées : le texte a été collé tel quel. Associez une offre payante BetterPrivacy dans le menu de l'extension pour continuer."
   },
   "rejected": {
     "message": "BetterPrivacy n'a pas accepté. Vérifiez la clé ou reconnectez-vous."

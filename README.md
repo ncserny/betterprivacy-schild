@@ -37,9 +37,9 @@ Finding personal data always happens on the device, whether you pay or not.
   your browser and you allow it there) or with an API key from
   [betterprivacy.me/developers/keys](https://betterprivacy.me/developers/keys). The app then asks BetterPrivacy once a
   day which plan the account has. A paid plan lifts the limit; if BetterPrivacy cannot be reached, a confirmed plan
-  keeps working for a week.
+  keeps working for a week. The extension takes an API key only for now: see [Not done yet](#not-done-yet).
 - **When the free uses are used up and no paid plan is connected,** the desktop apps leave the clipboard as it is
-  and say so. The extension lets the paste through unchanged and its notice offers to sign in.
+  and say so. The extension lets the paste through unchanged and its notice says so.
 - **Charging per hit** is planned. The place for it exists in the code (`report_hit` in `core/src/account.rs`,
   `reportHit` in `extension/src/account.js`) and is switched off.
 
@@ -119,6 +119,9 @@ Windows apps as artifacts.
   `/v1/usage` refuses the token it returns, so the app cannot read the plan and forgets the sign-in again.
   [docs/server-plan-endpoint.md](docs/server-plan-endpoint.md) says what the API has to accept. Connecting with an
   API key does not depend on this; it has not been tried against the real service either.
+- **The extension does not offer sign-in.** BetterPrivacy's website refuses the extension's redirect address, so the
+  button is switched off (`SIGN_IN_AVAILABLE` in `extension/src/account.js`) and the popup offers the API key only.
+  It needs a fixed extension ID, allowed on the website.
 - **The Windows app builds on Windows and its logic is tested, but nobody has started it on a Windows machine yet.**
 - **The Mac app's ⌃⌘V and "Paste right away"** have not been tried by hand in other apps; the Services entry and
   everything behind the shortcut have.

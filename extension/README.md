@@ -22,7 +22,7 @@ extension page. [PRIVACY.md](../PRIVACY.md) lists what is read, what is stored, 
 the account, and what each permission is for.
 
 100 pastes a month in which something is hidden are free. After that the extension needs a paid BetterPrivacy plan,
-connected in the popup by signing in or with an API key: see [Free and paid](../README.md#free-and-paid). The try-it
+connected in the popup with an API key (sign-in is switched off for now): see [Free and paid](../README.md#free-and-paid). The try-it
 box in the popup is always free.
 
 Two extras work on all sites and are off until switched on in the popup, which is when Chrome asks for access to all
@@ -89,7 +89,8 @@ scripts, then `npm test`, and carry over any change in `tarnkappe/detect.py` and
 - Screenshots and uploaded files.
 - Firefox and Safari.
 - Chrome Web Store listing, privacy policy entry for the extension.
-- Signing in does not lift the limit yet: see [Not done yet](../README.md#not-done-yet) in the repository's README.
+- Sign-in is switched off (`SIGN_IN_AVAILABLE` in `src/account.js`) until BetterPrivacy's website accepts the
+  extension's redirect address: see [Not done yet](../README.md#not-done-yet) in the repository's README.
 
 ## Licence
 

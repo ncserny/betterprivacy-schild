@@ -141,7 +141,7 @@
     "message": "You are signed in. Your plan “$1” does not lift the monthly limit."
   },
   "limit": {
-    "message": "This month's free uses are used up, so the text was pasted unchanged. Sign in with a paid BetterPrivacy plan to go on."
+    "message": "This month's free uses are used up, so the text was pasted unchanged. Connect a paid BetterPrivacy plan in the extension's menu to go on."
   },
   "rejected": {
     "message": "BetterPrivacy did not accept this. Check the key or sign in again."

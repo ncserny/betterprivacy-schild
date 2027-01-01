@@ -62,7 +62,7 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
   if (msg.type === "detect" || msg.type === "warm") {
     // A paste on a chat site counts against the free allowance; the popup's try-it box does not.
     const gate = msg.type === "detect" && sender.tab ? account.allowed().catch(() => true) : Promise.resolve(true);
-    gate.then((ok) => (ok ? toModel(msg) : { ok: false, error: "limit" }))
+    gate.then((ok) => (ok ? toModel(msg) : { ok: false, error: "limit", signIn: account.SIGN_IN_AVAILABLE }))
       .then(respond, (e) => respond({ ok: false, error: String(e?.message || e) }));
     return true;
   }
@@ -72,7 +72,7 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
     return;
   }
   if (msg.type === "account") {
-    const work = { status: () => account.summary(), signIn: () => account.signIn(), useKey: () => account.useKey(msg.key), signOut: () => account.signOut(), check: () => account.check() }[msg.action];
+    const work = { status: () => account.summary(), signIn: account.SIGN_IN_AVAILABLE ? () => account.signIn() : null, useKey: () => account.useKey(msg.key), signOut: () => account.signOut(), check: () => account.check() }[msg.action];
     if (!work) return;
     work().then((result) => account.summary().then((summary) => respond({ ok: true, result, summary })),
       (e) => respond({ ok: false, error: String(e?.message || e) }));

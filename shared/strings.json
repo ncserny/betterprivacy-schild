@@ -1,0 +1,334 @@
+{
+ "languages": [
+  "en",
+  "de",
+  "es",
+  "fr"
+ ],
+ "strings": {
+  "hidOne": [
+   "1 personal detail hidden",
+   "1 persönliche Angabe verborgen",
+   "1 dato personal ocultado",
+   "1 donnée personnelle masquée"
+  ],
+  "hidMany": [
+   "{0} personal details hidden",
+   "{0} persönliche Angaben verborgen",
+   "{0} datos personales ocultados",
+   "{0} données personnelles masquées"
+  ],
+  "pressPaste": [
+   "Press {paste} to paste.",
+   "Mit {paste} einfügen.",
+   "Pulsa {paste} para pegar.",
+   "Appuyez sur {paste} pour coller."
+  ],
+  "restore": [
+   "Restore Original",
+   "Original wiederherstellen",
+   "Restaurar el original",
+   "Rétablir l'original"
+  ],
+  "restoreHint": [
+   "Click here to put the original back in the clipboard.",
+   "Hier klicken, um das Original wieder in die Zwischenablage zu legen.",
+   "Haz clic aquí para devolver el original al portapapeles.",
+   "Cliquez ici pour remettre l'original dans le presse-papiers."
+  ],
+  "nothingFound": [
+   "No personal data found.",
+   "Keine persönlichen Daten gefunden.",
+   "No se han encontrado datos personales.",
+   "Aucune donnée personnelle trouvée."
+  ],
+  "noTextTitle": [
+   "No text in the clipboard",
+   "Kein Text in der Zwischenablage",
+   "No hay texto en el portapapeles",
+   "Aucun texte dans le presse-papiers"
+  ],
+  "noTextBody": [
+   "Copy some text first, then press {shortcut}.",
+   "Erst Text kopieren, dann {shortcut} drücken.",
+   "Copia primero un texto y pulsa {shortcut}.",
+   "Copiez d'abord un texte, puis appuyez sur {shortcut}."
+  ],
+  "failedTitle": [
+   "The text could not be checked",
+   "Der Text konnte nicht geprüft werden",
+   "No se ha podido revisar el texto",
+   "Le texte n'a pas pu être vérifié"
+  ],
+  "failed": [
+   "BetterPrivacy could not check this text. The clipboard was left unchanged.",
+   "BetterPrivacy konnte diesen Text nicht prüfen. Die Zwischenablage ist unverändert.",
+   "BetterPrivacy no ha podido revisar este texto. El portapapeles no ha cambiado.",
+   "BetterPrivacy n'a pas pu vérifier ce texte. Le presse-papiers est inchangé."
+  ],
+  "tooLong": [
+   "This text is too long to check. The clipboard was left unchanged.",
+   "Dieser Text ist zu lang für die Prüfung. Die Zwischenablage ist unverändert.",
+   "Este texto es demasiado largo para revisarlo. El portapapeles no ha cambiado.",
+   "Ce texte est trop long pour être vérifié. Le presse-papiers est inchangé."
+  ],
+  "whatToHide": [
+   "What to hide",
+   "Was verborgen wird",
+   "Qué se oculta",
+   "Ce qui est masqué"
+  ],
+  "group_names": [
+   "Names",
+   "Namen",
+   "Nombres",
+   "Noms"
+  ],
+  "group_contact": [
+   "Email and phone",
+   "E-Mail und Telefon",
+   "Correo y teléfono",
+   "E-mail et téléphone"
+  ],
+  "group_addresses": [
+   "Street and postcode",
+   "Straße und Postleitzahl",
+   "Calle y código postal",
+   "Rue et code postal"
+  ],
+  "group_numbers": [
+   "Bank, card and ID numbers",
+   "Konto-, Karten- und Ausweisnummern",
+   "Números de cuenta, tarjeta e identidad",
+   "Numéros de compte, de carte et d'identité"
+  ],
+  "group_companies": [
+   "Companies",
+   "Unternehmen",
+   "Empresas",
+   "Entreprises"
+  ],
+  "group_places": [
+   "Cities and countries",
+   "Städte und Länder",
+   "Ciudades y países",
+   "Villes et pays"
+  ],
+  "intro": [
+   "Copy a text, press {shortcut}, and its personal data is replaced before you paste it into an AI chat.",
+   "Text kopieren, {shortcut} drücken: Persönliche Daten werden ersetzt, bevor du ihn in einen KI-Chat einfügst.",
+   "Copia un texto y pulsa {shortcut}: sus datos personales se sustituyen antes de pegarlo en un chat de IA.",
+   "Copiez un texte, appuyez sur {shortcut} : ses données personnelles sont remplacées avant de le coller dans un chat d'IA."
+  ],
+  "shortcutHelp": [
+   "Hides personal data in the clipboard",
+   "Verbirgt persönliche Daten in der Zwischenablage",
+   "Oculta los datos personales del portapapeles",
+   "Masque les données personnelles du presse-papiers"
+  ],
+  "shortcutTaken": [
+   "Another app uses {shortcut}, so the shortcut is off. “Hide Personal Data” still works.",
+   "Eine andere App belegt {shortcut}, das Kürzel ist deshalb aus. „Persönliche Daten verbergen“ funktioniert weiterhin.",
+   "Otra app usa {shortcut}, así que el atajo está desactivado. «Ocultar datos personales» sigue funcionando.",
+   "Une autre app utilise {shortcut} : le raccourci est désactivé. « Masquer les données personnelles » fonctionne toujours."
+  ],
+  "hideClipboard": [
+   "Hide Personal Data in Clipboard",
+   "Persönliche Daten in der Zwischenablage verbergen",
+   "Ocultar datos personales del portapapeles",
+   "Masquer les données personnelles du presse-papiers"
+  ],
+  "pasteRightAway": [
+   "Paste right away",
+   "Gleich einfügen",
+   "Pegar enseguida",
+   "Coller aussitôt"
+  ],
+  "accessibilityHint": [
+   "To paste for you, BetterPrivacy needs your permission under System Settings ▸ Privacy & Security ▸ Accessibility.",
+   "Zum Einfügen braucht BetterPrivacy deine Erlaubnis unter Systemeinstellungen ▸ Datenschutz & Sicherheit ▸ Bedienungshilfen.",
+   "Para pegar por ti, BetterPrivacy necesita tu permiso en Ajustes del Sistema ▸ Privacidad y seguridad ▸ Accesibilidad.",
+   "Pour coller à votre place, BetterPrivacy a besoin de votre autorisation dans Réglages Système ▸ Confidentialité et sécurité ▸ Accessibilité."
+  ],
+  "openAtLogin": [
+   "Open at login",
+   "Bei der Anmeldung öffnen",
+   "Abrir al iniciar sesión",
+   "Ouvrir à l'ouverture de session"
+  ],
+  "startWithWindows": [
+   "Start with Windows",
+   "Mit Windows starten",
+   "Iniciar con Windows",
+   "Démarrer avec Windows"
+  ],
+  "tryIt": [
+   "Try it",
+   "Ausprobieren",
+   "Pruébalo",
+   "Essayer"
+  ],
+  "tryPlaceholder": [
+   "Paste or type some text…",
+   "Text einfügen oder eingeben …",
+   "Pega o escribe un texto…",
+   "Collez ou saisissez un texte…"
+  ],
+  "tryButton": [
+   "Hide personal data",
+   "Persönliche Daten verbergen",
+   "Ocultar datos personales",
+   "Masquer les données personnelles"
+  ],
+  "copy": [
+   "Copy",
+   "Kopieren",
+   "Copiar",
+   "Copier"
+  ],
+  "local": [
+   "Your text is checked on this device and never sent anywhere.",
+   "Dein Text wird auf diesem Gerät geprüft und nirgendwohin gesendet.",
+   "Tu texto se revisa en este dispositivo y no se envía a ningún sitio.",
+   "Votre texte est vérifié sur cet appareil et n'est envoyé nulle part."
+  ],
+  "quit": [
+   "Quit",
+   "Beenden",
+   "Salir",
+   "Quitter"
+  ],
+  "firstRunTitle": [
+   "BetterPrivacy is running",
+   "BetterPrivacy läuft",
+   "BetterPrivacy está en marcha",
+   "BetterPrivacy est lancé"
+  ],
+  "account": [
+   "Account",
+   "Konto",
+   "Cuenta",
+   "Compte"
+  ],
+  "freeLeft": [
+   "{0} of {1} free uses left this month",
+   "Noch {0} von {1} kostenlosen Nutzungen in diesem Monat",
+   "Quedan {0} de {1} usos gratuitos este mes",
+   "Il reste {0} utilisations gratuites sur {1} ce mois-ci"
+  ],
+  "planPaid": [
+   "Plan “{0}”: no monthly limit",
+   "Tarif „{0}“: kein Monatslimit",
+   "Plan «{0}»: sin límite mensual",
+   "Offre « {0} » : pas de limite mensuelle"
+  ],
+  "planNotPaid": [
+   "You are signed in. Your plan “{0}” does not lift the monthly limit.",
+   "Du bist angemeldet. Dein Tarif „{0}“ hebt das Monatslimit nicht auf.",
+   "Has iniciado sesión. Tu plan «{0}» no elimina el límite mensual.",
+   "Vous êtes connecté. Votre offre « {0} » ne supprime pas la limite mensuelle."
+  ],
+  "limitTitle": [
+   "Free uses for this month are used up",
+   "Die kostenlosen Nutzungen für diesen Monat sind aufgebraucht",
+   "Has agotado los usos gratuitos de este mes",
+   "Les utilisations gratuites de ce mois sont épuisées"
+  ],
+  "limitBody": [
+   "All {0} free uses for this month are used up. Nothing was hidden. Sign in with a paid BetterPrivacy plan to go on.",
+   "Alle {0} kostenlosen Nutzungen für diesen Monat sind aufgebraucht. Es wurde nichts verborgen. Melde dich mit einem bezahlten BetterPrivacy-Tarif an, um weiterzumachen.",
+   "Has agotado los {0} usos gratuitos de este mes. No se ha ocultado nada. Inicia sesión con un plan de pago de BetterPrivacy para continuar.",
+   "Les {0} utilisations gratuites de ce mois sont épuisées. Rien n'a été masqué. Connectez-vous avec une offre payante BetterPrivacy pour continuer."
+  ],
+  "statTotal": [
+   "{0} personal details hidden so far",
+   "Bisher {0} persönliche Angaben verborgen",
+   "{0} datos personales ocultados hasta ahora",
+   "{0} données personnelles masquées jusqu'ici"
+  ],
+  "signIn": [
+   "Sign In…",
+   "Anmelden …",
+   "Iniciar sesión…",
+   "Se connecter…"
+  ],
+  "signOut": [
+   "Sign Out",
+   "Abmelden",
+   "Cerrar sesión",
+   "Se déconnecter"
+  ],
+  "signInWaiting": [
+   "Your browser has opened. Sign in to BetterPrivacy there and allow this app.",
+   "Dein Browser wurde geöffnet. Melde dich dort bei BetterPrivacy an und erlaube diese App.",
+   "Se ha abierto tu navegador. Inicia sesión en BetterPrivacy allí y autoriza esta app.",
+   "Votre navigateur s'est ouvert. Connectez-vous à BetterPrivacy et autorisez cette app."
+  ],
+  "signInCancelled": [
+   "Sign-in was not completed.",
+   "Die Anmeldung wurde nicht abgeschlossen.",
+   "No se ha completado el inicio de sesión.",
+   "La connexion n'a pas abouti."
+  ],
+  "signInFailed": [
+   "BetterPrivacy could not be reached. Try again later.",
+   "BetterPrivacy ist nicht erreichbar. Versuch es später noch einmal.",
+   "No se ha podido contactar con BetterPrivacy. Inténtalo más tarde.",
+   "BetterPrivacy est injoignable. Réessayez plus tard."
+  ],
+  "signedIn": [
+   "You are signed in.",
+   "Du bist angemeldet.",
+   "Has iniciado sesión.",
+   "Vous êtes connecté."
+  ],
+  "signedOutByServer": [
+   "BetterPrivacy no longer accepts this sign-in. Sign in again.",
+   "BetterPrivacy akzeptiert diese Anmeldung nicht mehr. Melde dich neu an.",
+   "BetterPrivacy ya no acepta este inicio de sesión. Vuelve a iniciar sesión.",
+   "BetterPrivacy n'accepte plus cette connexion. Reconnectez-vous."
+  ],
+  "offline": [
+   "BetterPrivacy could not be reached, so your plan could not be confirmed.",
+   "BetterPrivacy ist nicht erreichbar, dein Tarif konnte nicht bestätigt werden.",
+   "No se ha podido contactar con BetterPrivacy para confirmar tu plan.",
+   "BetterPrivacy est injoignable : votre offre n'a pas pu être confirmée."
+  ],
+  "useKey": [
+   "Use an API key",
+   "API-Schlüssel verwenden",
+   "Usar una clave de API",
+   "Utiliser une clé d'API"
+  ],
+  "useKeyFromClipboard": [
+   "Use the API Key in the Clipboard",
+   "API-Schlüssel aus der Zwischenablage verwenden",
+   "Usar la clave de API del portapapeles",
+   "Utiliser la clé d'API du presse-papiers"
+  ],
+  "keyPlaceholder": [
+   "API key",
+   "API-Schlüssel",
+   "Clave de API",
+   "Clé d'API"
+  ],
+  "connect": [
+   "Connect",
+   "Verbinden",
+   "Conectar",
+   "Connecter"
+  ],
+  "seePlans": [
+   "See plans",
+   "Tarife ansehen",
+   "Ver planes",
+   "Voir les offres"
+  ],
+  "keyMissing": [
+   "Copy your API key first, then choose this again.",
+   "Kopiere erst deinen API-Schlüssel und wähle das dann noch einmal.",
+   "Copia primero tu clave de API y vuelve a elegir esta opción.",
+   "Copiez d'abord votre clé d'API, puis choisissez à nouveau cette option."
+  ]
+ }
+}

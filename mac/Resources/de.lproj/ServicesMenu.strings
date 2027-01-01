@@ -1,0 +1,2 @@
+/* The item in the Services menu (NSServices in Info.plist). */
+"Hide Personal Data" = "Persönliche Daten verbergen";

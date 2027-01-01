@@ -6,19 +6,67 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
+  extension:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extension
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: extension/package-lock.json
       - run: npm ci
       - name: Fetch the Tarnkappe model files
         run: npm run assets
-      - name: The JavaScript detector finds what the Python Tarnkappe finds
+      - name: The JavaScript detector finds what the Python Tarnkappe finds; the allowance's rules
         run: npm test
       - run: npx playwright install --with-deps chromium
       - name: The built extension in Chromium
         run: npm run test:e2e
+
+  mac:
+    runs-on: macos-15
+    env:
+      SCHILD_REQUIRE_MODEL: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Fetch the model files and ONNX Runtime
+        run: cargo run --release -p schild-assets
+      - name: The core, with the real model
+        run: cargo test --workspace --locked
+      - name: The Windows app still compiles
+        run: rustup target add x86_64-pc-windows-msvc && cargo check --locked -p schild-windows --target x86_64-pc-windows-msvc
+      - name: Build BetterPrivacy.app
+        run: mac/build.sh
+      - name: The Swift side of the core's C interface
+        run: swift test
+        working-directory: mac
+      - run: ditto -c -k --keepParent build/BetterPrivacy.app build/BetterPrivacy-mac-arm64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BetterPrivacy-mac-arm64
+          path: build/BetterPrivacy-mac-arm64.zip
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    env:
+      SCHILD_REQUIRE_MODEL: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Fetch the model files and ONNX Runtime
+        run: cargo run --release -p schild-assets
+      - name: The core, with the real model
+        run: cargo test --workspace --locked
+      - name: Build and package BetterPrivacy.exe
+        run: powershell -File windows\package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BetterPrivacy-windows-x64
+          path: build/BetterPrivacy-windows-x64.zip
+          if-no-files-found: error

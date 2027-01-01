@@ -1,5 +1,10 @@
-node_modules
-dist
-dist-test
-assets
+target
+/model
+/build
 .tarnkappe
+node_modules
+/extension/dist
+/extension/dist-test
+/extension/assets
+.build
+.DS_Store

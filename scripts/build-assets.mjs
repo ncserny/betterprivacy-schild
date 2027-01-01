@@ -1,6 +1,6 @@
 // Fetches the Tarnkappe model files and converts the word vectors for the browser.
 //
-//   node scripts/build-assets.mjs            clones the pinned Tarnkappe release into .tarnkappe/
+//   node scripts/build-assets.mjs            fetches the pinned Tarnkappe release into .tarnkappe/
 //   TARNKAPPE_DIR=../tarnkappe node ...      uses an existing checkout
 //
 // Python reads vectors.npz and looks words up through its own string hash. JavaScript has no such hash and a Map of
@@ -15,14 +15,19 @@ import { hash53 } from "../src/tarnkappe/hash.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = "https://github.com/ncserny/betterprivacy-tarnkappe";
-const COMMIT = "369f5bf";   // v0.8.2
+const COMMIT = "369f5bf8a4af44186897d50d17de870053f3893f";   // v0.8.2
 const OUT = join(ROOT, "assets");
 
 let src = process.env.TARNKAPPE_DIR;
 if (!src) {
   src = join(ROOT, ".tarnkappe");
-  if (!existsSync(src)) execFileSync("git", ["clone", "--depth", "20", REPO, src], { stdio: "inherit" });
-  execFileSync("git", ["-C", src, "checkout", "-q", COMMIT], { stdio: "inherit" });
+  // Fetches exactly the pinned commit, so the build keeps working however far Tarnkappe moves on. It also repairs a
+  // .tarnkappe/ folder left behind by an earlier, failed run.
+  const git = (...args) => execFileSync("git", ["-C", src, ...args], { stdio: "inherit" });
+  mkdirSync(src, { recursive: true });
+  if (!existsSync(join(src, ".git"))) git("init", "-q");
+  git("fetch", "-q", "--depth", "1", REPO, COMMIT);
+  git("checkout", "-q", "--detach", COMMIT);
 }
 const model = join(src, "tarnkappe", "model");
 mkdirSync(OUT, { recursive: true });

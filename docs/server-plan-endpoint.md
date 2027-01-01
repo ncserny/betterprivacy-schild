@@ -14,8 +14,8 @@ Written, not yet merged or deployed (1 January 2027):
 - API: [ncserny/betterprivacy-api#20](https://github.com/ncserny/betterprivacy-api/pull/20) makes `/v1/usage`
   accept a sign-in token and ask the website.
 
-Decided: both plans unlock Schild. The privacy scan's Full report is reported as `full-report`, a paid developer
-plan by its own name, everything else as `free`.
+Decided: only a recurring paid plan unlocks Schild. Today that is a paid developer API plan, reported by its own
+name; everything else is `free`. The privacy scan's Full report is a one-time purchase and does not count.
 
 Still open: the extension cannot sign in. The website accepts an https redirect only for its list of trusted
 assistant hosts, so `https://<extension id>.chromiumapp.org/callback` is refused when the extension registers. It

@@ -44,7 +44,7 @@ yet, so Windows shows "Windows protected your PC": click "More info", then "Run 
 "Developer mode", click "Load unpacked" and choose the extracted folder. Chrome does not update an extension loaded
 this way; for a new version, replace the folder and click the reload arrow.
 
-Or build them yourself: each folder's README says how.
+Or build them yourself: the sections on each app below say how.
 
 ## Free and paid
 
@@ -129,8 +129,8 @@ after five minutes without use.
     (cd mac && swift test)                       # the Swift side of the C interface, with the real model
     (cd extension && npm test && npm run test:e2e)
 
-The workflow in `.github/workflows/test.yml` runs these on Linux, macOS and Windows and keeps the built Mac app, Windows app and
-extension as artifacts.
+The workflow in `.github/workflows/test.yml` runs these on Linux, macOS and Windows and keeps the built Mac app, Windows
+app and extension as artifacts.
 
 ## Not done yet
 

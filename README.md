@@ -19,13 +19,32 @@ This repository holds three ways to use it:
 | **Mac app** | Any app, macOS 13 or later, Apple silicon | Menu bar app: copy, press ⌃⌘V, paste. Also in the Services menu | [`mac/`](mac/) |
 | **Windows app** | Any app, Windows 10 or 11, 64-bit | Notification-area app: copy, press Ctrl+Alt+Shift+V | [`windows/`](windows/) |
 
-> **Status: early versions (0.1.0).** None of the three is in a store yet, and the desktop apps are not signed for
-> distribution, so for now you build them yourself. They find most personal data, not all of it: read
-> [Not done yet](#not-done-yet) and Tarnkappe's [limits](https://github.com/ncserny/betterprivacy-tarnkappe#limits)
-> before relying on them.
+> **Status: early versions (0.1.0).** None of the three is in a store yet and the downloads are not signed, so your
+> system asks before it opens them: [Download](#download) says what to click. They find most personal data, not all
+> of it: read [Not done yet](#not-done-yet) and Tarnkappe's
+> [limits](https://github.com/ncserny/betterprivacy-tarnkappe#limits) before relying on them.
 
 The text you check never leaves your device. [PRIVACY.md](PRIVACY.md) lists what is read, what is stored and the
 few requests that are made for the account.
+
+## Download
+
+The newest version is on the [releases page](https://github.com/ncserny/betterprivacy-schild/releases/latest).
+
+**Mac** (macOS 13 or later, Apple silicon): download `BetterPrivacy-mac-arm64.zip`, open it and move
+BetterPrivacy to Applications. The app is not signed by a registered Apple developer yet, so macOS refuses the first
+start. Open System Settings, Privacy & Security, scroll to Security and click "Open Anyway" next to BetterPrivacy.
+You do this once.
+
+**Windows** (10 or 11, 64-bit): download `BetterPrivacy-windows-x64.zip`, extract all of it and start
+`BetterPrivacy.exe` from the extracted folder; the `model` folder has to stay next to it. The program is not signed
+yet, so Windows shows "Windows protected your PC": click "More info", then "Run anyway".
+
+**Chrome**: download `BetterPrivacy-chrome-extension.zip` and extract it. Open `chrome://extensions`, switch on
+"Developer mode", click "Load unpacked" and choose the extracted folder. Chrome does not update an extension loaded
+this way; for a new version, replace the folder and click the reload arrow.
+
+Or build them yourself: each folder's README says how.
 
 ## Free and paid
 
@@ -110,15 +129,15 @@ after five minutes without use.
     (cd mac && swift test)                       # the Swift side of the C interface, with the real model
     (cd extension && npm test && npm run test:e2e)
 
-The workflow in `.github/workflows/test.yml` runs these on Linux, macOS and Windows and keeps the built Mac and
-Windows apps as artifacts.
+The workflow in `.github/workflows/test.yml` runs these on Linux, macOS and Windows and keeps the built Mac app, Windows app and
+extension as artifacts.
 
 ## Not done yet
 
-- **Signing in does not lift the limit yet.** Sign-in itself works against betterprivacy.me, but the API's
-  `/v1/usage` refuses the token it returns, so the app cannot read the plan and forgets the sign-in again.
-  [docs/server-plan-endpoint.md](docs/server-plan-endpoint.md) says what the API has to accept. Connecting with an
-  API key does not depend on this; it has not been tried against the real service either.
+- **Signing in with a paid plan has not been tried end to end.** The Mac and Windows apps sign in at
+  betterprivacy.me and read the plan from the API's `/v1/usage`; the server side for that was added on
+  1 January 2027 ([docs/server-plan-endpoint.md](docs/server-plan-endpoint.md)). A paid developer plan lifts the
+  limit. Connecting with an API key has not been tried against the real service either.
 - **The extension does not offer sign-in.** BetterPrivacy's website refuses the extension's redirect address, so the
   button is switched off (`SIGN_IN_AVAILABLE` in `extension/src/account.js`) and the popup offers the API key only.
   It needs a fixed extension ID, allowed on the website.

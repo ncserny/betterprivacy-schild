@@ -1,0 +1,149 @@
+{
+  "extName": {
+    "message": "BetterPrivacy : masquer vos données dans les chats IA"
+  },
+  "extDescription": {
+    "message": "Masque noms, adresses et numéros de téléphone avant de coller un texte dans ChatGPT, Claude ou Gemini. Fonctionne en local."
+  },
+  "mainToggle": {
+    "message": "Masquer les données personnelles quand je colle"
+  },
+  "mainToggleHint": {
+    "message": "Dans ChatGPT, Claude, Gemini, Copilot et d'autres chats IA"
+  },
+  "stat": {
+    "message": "$1 données personnelles masquées jusqu'ici"
+  },
+  "whatToHide": {
+    "message": "Ce qui est masqué"
+  },
+  "group_names": {
+    "message": "Noms"
+  },
+  "group_contact": {
+    "message": "E-mail et téléphone"
+  },
+  "group_addresses": {
+    "message": "Rue et code postal"
+  },
+  "group_numbers": {
+    "message": "Numéros de compte, de carte et d'identité"
+  },
+  "group_companies": {
+    "message": "Entreprises"
+  },
+  "group_places": {
+    "message": "Villes et pays"
+  },
+  "tryIt": {
+    "message": "Essayer"
+  },
+  "tryPlaceholder": {
+    "message": "Collez ou saisissez un texte…"
+  },
+  "tryButton": {
+    "message": "Masquer les données personnelles"
+  },
+  "copy": {
+    "message": "Copier"
+  },
+  "copied": {
+    "message": "Copié"
+  },
+  "nothingFound": {
+    "message": "Aucune donnée personnelle trouvée."
+  },
+  "allSites": {
+    "message": "Sur tous les sites"
+  },
+  "gpcToggle": {
+    "message": "Demander aux sites de ne pas vendre ni partager mes données"
+  },
+  "gpcHint": {
+    "message": "Envoie le signal Global Privacy Control"
+  },
+  "linksToggle": {
+    "message": "Retirer les codes de suivi des liens"
+  },
+  "linksHint": {
+    "message": "Supprime utm_, fbclid, gclid et similaires des adresses"
+  },
+  "allSitesNote": {
+    "message": "Chrome demandera l'accès à tous les sites. L'extension ne s'en sert que pour ces deux options."
+  },
+  "local": {
+    "message": "Votre texte est vérifié sur cet appareil et n'est envoyé nulle part."
+  },
+  "scanLink": {
+    "message": "Voir où vos données sont publiques"
+  },
+  "sourceLink": {
+    "message": "Code ouvert"
+  },
+  "checking": {
+    "message": "Recherche de données personnelles…"
+  },
+  "failed": {
+    "message": "BetterPrivacy n'a pas pu vérifier ce texte. Il a été collé tel quel."
+  },
+  "tooLong": {
+    "message": "Ce texte est trop long pour être vérifié. Il a été collé tel quel."
+  },
+  "hidOne": {
+    "message": "1 donnée personnelle masquée"
+  },
+  "hidMany": {
+    "message": "$1 données personnelles masquées"
+  },
+  "undo": {
+    "message": "Coller l'original"
+  },
+  "undone": {
+    "message": "Texte original collé."
+  },
+  "pasteAgain": {
+    "message": "Collez à nouveau pour insérer le texte original."
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "account": {
+    "message": "Compte"
+  },
+  "signIn": {
+    "message": "Se connecter…"
+  },
+  "signOut": {
+    "message": "Se déconnecter"
+  },
+  "useKey": {
+    "message": "Utiliser une clé d'API"
+  },
+  "keyPlaceholder": {
+    "message": "Clé d'API"
+  },
+  "connect": {
+    "message": "Connecter"
+  },
+  "seePlans": {
+    "message": "Voir les offres"
+  },
+  "signInFailed": {
+    "message": "BetterPrivacy est injoignable. Réessayez plus tard."
+  },
+  "freeLeft": {
+    "message": "Il reste $1 utilisations gratuites sur $2 ce mois-ci"
+  },
+  "planPaid": {
+    "message": "Offre « $1 » : pas de limite mensuelle"
+  },
+  "planNotPaid": {
+    "message": "Vous êtes connecté. Votre offre « $1 » ne supprime pas la limite mensuelle."
+  },
+  "limit": {
+    "message": "Les utilisations gratuites de ce mois sont épuisées : le texte a été collé tel quel. Associez une offre payante BetterPrivacy dans le menu de l'extension pour continuer."
+  },
+  "rejected": {
+    "message": "BetterPrivacy n'a pas accepté. Vérifiez la clé ou reconnectez-vous."
+  }
+}

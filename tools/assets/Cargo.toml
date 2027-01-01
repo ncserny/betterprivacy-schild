@@ -1,0 +1,11 @@
+[package]
+name = "schild-assets"
+description = "Fetches and converts the model files the BetterPrivacy Schild desktop apps ship with."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+zip = { version = "2", default-features = false, features = ["deflate"] }
+sha2 = "0.10"

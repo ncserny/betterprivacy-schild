@@ -3,7 +3,7 @@ Copyright 2026 the betterprivacy-schild authors
 
 Code is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-The name "BetterPrivacy" and the BetterPrivacy logo (static/icons/) are not covered by that licence. Section 6 of the
+The name "BetterPrivacy" and the BetterPrivacy logo (extension/static/icons/, mac/Resources/, windows/assets/) are not covered by that licence. Section 6 of the
 Apache License grants no permission to use them. A modified version that is given to others needs its own name
 and icon.
 
@@ -12,13 +12,17 @@ This product includes and builds on the following work.
 Tarnkappe (betterprivacy-tarnkappe), Apache License 2.0
   https://github.com/ncserny/betterprivacy-tarnkappe
   Copyright 2026 the betterprivacy-tarnkappe authors
-  src/tarnkappe/ is a JavaScript port of its tokeniser, features, rules and detector. src/tarnkappe/patterns.json
-  holds its regular expressions and word lists. test/fixtures/expected.json holds its results on its hand-written
+  extension/src/tarnkappe/ is a JavaScript port of its tokeniser, features, rules and detector.
+  extension/src/tarnkappe/patterns.json holds its regular expressions and word lists. The desktop apps link its Rust
+  runtime (rust/) through core/, and tools/assets follows its rust/export.py.
+  extension/test/fixtures/expected.json holds its results on its hand-written
   challenge set (eval/challenge_v1.txt; all people, companies and numbers in it are invented) and on strings from
   its tests.
 
 Tarnkappe model files, not stored in this repository
-  `npm run assets` downloads them into assets/, and the built extension contains them:
+  `npm run assets` downloads them into extension/assets/ and `cargo run -p schild-assets` into model/, and the
+  built extension and apps contain them (in model/ the two text files are MODEL-LICENSE.txt and MODEL-NOTICE.txt,
+  and the vectors are the files ending in .f32, .idx and .lex):
   - tagger.int8.onnx: model weights, Creative Commons Attribution-ShareAlike 4.0 International
     (assets/MODEL-LICENSE.txt). Training-data credits: assets/MODEL-NOTICE.txt.
   - vectors.bin: converted, without changing a value, from Tarnkappe's vectors.npz, which is derived from the word
@@ -26,18 +30,24 @@ Tarnkappe model files, not stored in this repository
     es_core_news_md packages. Details: assets/MODEL-NOTICE.txt.
   - first_names.txt: first names sampled from the Faker library (MIT License) and listed in Tarnkappe.
 
-ONNX Runtime Web (onnxruntime-web), MIT License
+ONNX Runtime and ONNX Runtime Web (onnxruntime-web), MIT License
   https://github.com/microsoft/onnxruntime
   Copyright (c) Microsoft Corporation
+  The extension bundles ONNX Runtime Web. The desktop apps ship Microsoft's build of ONNX Runtime, fetched by
+  tools/assets, with its licence and third-party notices next to it in model/.
+
+Rust crates linked into the desktop apps, MIT or Apache License 2.0 (several offer both)
+  ort, regex, serde, serde_json, crc32fast, ureq, native-tls, sha2, getrandom, windows-sys and what they depend on;
+  through Tarnkappe's runtime also axum and tokio. Cargo.lock lists every one with its version.
 
 libphonenumber-js, MIT License
   https://gitlab.com/catamphetamine/libphonenumber-js
   Copyright (c) 2016 @catamphetamine
   It contains metadata and ported code from Google's libphonenumber, Apache License 2.0,
   https://github.com/google/libphonenumber
-  The national-prefix check in src/tarnkappe/phone.js follows isNationalPrefixPresentIfRequired in both.
+  The national-prefix check in extension/src/tarnkappe/phone.js follows isNationalPrefixPresentIfRequired in both.
 
-cyrb53 string hash (src/tarnkappe/hash.js) by bryc, public domain
+cyrb53 string hash (extension/src/tarnkappe/hash.js) by bryc, public domain
   https://github.com/bryc/code/blob/master/jshash/experimental/cyrb53.js
 
-The full licence texts of the bundled libraries are in THIRD-PARTY-LICENSES.txt.
+The full licence texts of the extension's bundled libraries are in extension/THIRD-PARTY-LICENSES.txt.

@@ -1,0 +1,4 @@
+module CSchild {
+    header "../../../core/include/schild.h"
+    export *
+}

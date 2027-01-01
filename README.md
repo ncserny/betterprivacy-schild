@@ -115,12 +115,11 @@ Windows apps as artifacts.
 
 ## Not done yet
 
-- **Sign-in against the real BetterPrivacy.** It is built against what betterprivacy.me publishes
-  (`/.well-known/oauth-authorization-server`: authorization code with PKCE, open client registration) and tested
-  against a stand-in server. Two things are assumed and need checking with a real account: that `/v1/usage` on the
-  API accepts the token a sign-in returns (it is documented for API keys), and that every plan other than `free`
-  counts as paid.
-- **The Windows app has been compiled and its logic tested, but not yet run on a Windows machine.**
+- **Signing in does not lift the limit yet.** Sign-in itself works against betterprivacy.me, but the API's
+  `/v1/usage` refuses the token it returns, so the app cannot read the plan and forgets the sign-in again.
+  [docs/server-plan-endpoint.md](docs/server-plan-endpoint.md) says what the API has to accept. Connecting with an
+  API key does not depend on this; it has not been tried against the real service either.
+- **The Windows app builds on Windows and its logic is tested, but nobody has started it on a Windows machine yet.**
 - **The Mac app's ⌃⌘V and "Paste right away"** have not been tried by hand in other apps; the Services entry and
   everything behind the shortcut have.
 - Signed, notarised downloads: a Developer ID for the Mac app (`SIGN_IDENTITY=… mac/build.sh` is prepared), a code

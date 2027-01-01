@@ -89,7 +89,7 @@ scripts, then `npm test`, and carry over any change in `tarnkappe/detect.py` and
 - Screenshots and uploaded files.
 - Firefox and Safari.
 - Chrome Web Store listing, privacy policy entry for the extension.
-- Sign-in has been tested against a stand-in for BetterPrivacy's sign-in pages, not yet against the real ones.
+- Signing in does not lift the limit yet: see [Not done yet](../README.md#not-done-yet) in the repository's README.
 
 ## Licence
 

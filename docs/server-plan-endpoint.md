@@ -5,6 +5,23 @@ the free monthly limit. Sign-in works against the real service. Reading the plan
 endpoint that accepts a sign-in token returns it. This page says what the server has to do. The apps then work as
 they are.
 
+## Status
+
+Written, not yet merged or deployed (1 January 2027):
+
+- Website: [ncserny/privacy-guard-one#218](https://github.com/ncserny/privacy-guard-one/pull/218) adds
+  `GET betterprivacy.me/oauth/plan`. Merge first.
+- API: [ncserny/betterprivacy-api#20](https://github.com/ncserny/betterprivacy-api/pull/20) makes `/v1/usage`
+  accept a sign-in token and ask the website.
+
+Decided: both plans unlock Schild. The privacy scan's Full report is reported as `full-report`, a paid developer
+plan by its own name, everything else as `free`.
+
+Still open: the extension cannot sign in. The website accepts an https redirect only for its list of trusted
+assistant hosts, so `https://<extension id>.chromiumapp.org/callback` is refused when the extension registers. It
+needs a fixed extension ID (a `key` in the manifest, or the Chrome Web Store ID) and that one address added to the
+website's allowlist. The API-key route works for the extension without it.
+
 ## What was observed (1 January 2027, against the live service)
 
 | Step | Result |

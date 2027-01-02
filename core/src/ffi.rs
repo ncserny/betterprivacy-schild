@@ -157,3 +157,18 @@ pub unsafe extern "C" fn schild_account_check(credentials: *const c_char, state:
     };
     out(json!({ "ok": ok, "error": error, "message": message, "state": s.to_json(), "credentials": c.to_json() }))
 }
+
+// ---- "Check for updates" (update.rs) ----
+
+/// Asks GitHub for the newest release. Blocks for up to 15 seconds: call it off the main thread. Returns
+/// `{"ok":true,"current":"0.1.1","latest":"0.1.2","newer":true,"url":"…"}`, where `url` is the download page, or
+/// `{"ok":false,"error":"offline"|"unexpected","message":"…","current":"0.1.1","url":"…"}`.
+#[unsafe(no_mangle)]
+pub extern "C" fn schild_update_check() -> *mut c_char {
+    use crate::update::{self, CURRENT, DOWNLOAD, LATEST};
+    match catch_unwind(|| update::check(LATEST)) {
+        Ok(Ok(u)) => out(json!({ "ok": true, "current": u.current, "latest": u.latest, "newer": u.newer, "url": DOWNLOAD })),
+        Ok(Err(e)) => out(json!({ "ok": false, "error": e.code(), "message": e.to_string(), "current": CURRENT, "url": DOWNLOAD })),
+        Err(_) => out(json!({ "ok": false, "error": "unexpected", "message": "the check stopped unexpectedly", "current": CURRENT, "url": DOWNLOAD })),
+    }
+}

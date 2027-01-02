@@ -329,6 +329,48 @@
    "Kopiere erst deinen API-Schlüssel und wähle das dann noch einmal.",
    "Copia primero tu clave de API y vuelve a elegir esta opción.",
    "Copiez d'abord votre clé d'API, puis choisissez à nouveau cette option."
+  ],
+  "checkUpdates": [
+   "Check for updates",
+   "Nach Updates suchen",
+   "Buscar actualizaciones",
+   "Rechercher des mises à jour"
+  ],
+  "updateChecking": [
+   "Checking…",
+   "Suche läuft …",
+   "Buscando…",
+   "Recherche…"
+  ],
+  "upToDate": [
+   "You have the newest version ({0}).",
+   "Du hast die neueste Version ({0}).",
+   "Tienes la versión más reciente ({0}).",
+   "Vous avez la dernière version ({0})."
+  ],
+  "updateAvailable": [
+   "Version {0} is available. You have {1}.",
+   "Version {0} ist verfügbar. Du hast {1}.",
+   "La versión {0} está disponible. Tienes la {1}.",
+   "La version {0} est disponible. Vous avez la {1}."
+  ],
+  "updateDownload": [
+   "Download",
+   "Herunterladen",
+   "Descargar",
+   "Télécharger"
+  ],
+  "updateClick": [
+   "Click here to open the download page.",
+   "Hier klicken, um die Download-Seite zu öffnen.",
+   "Haz clic aquí para abrir la página de descarga.",
+   "Cliquez ici pour ouvrir la page de téléchargement."
+  ],
+  "updateFailed": [
+   "The check did not work. Try again later.",
+   "Die Suche hat nicht geklappt. Versuche es später noch einmal.",
+   "La búsqueda no ha funcionado. Inténtalo más tarde.",
+   "La recherche n'a pas abouti. Réessayez plus tard."
   ]
  }
 }

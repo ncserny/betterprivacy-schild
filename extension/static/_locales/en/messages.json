@@ -145,5 +145,23 @@
   },
   "rejected": {
     "message": "BetterPrivacy did not accept this. Check the key or sign in again."
+  },
+  "checkUpdates": {
+    "message": "Check for updates"
+  },
+  "updateChecking": {
+    "message": "Checking…"
+  },
+  "upToDate": {
+    "message": "You have the newest version ($1)."
+  },
+  "updateAvailable": {
+    "message": "Version $1 is available. You have $2."
+  },
+  "updateDownload": {
+    "message": "Download"
+  },
+  "updateFailed": {
+    "message": "The check did not work. Try again later."
   }
 }

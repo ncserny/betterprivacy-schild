@@ -63,6 +63,17 @@ struct MenuView: View {
             account
 
             Divider()
+            HStack(alignment: .firstTextBaseline) {
+                Button(L("checkUpdates")) { shield.checkForUpdates() }.buttonStyle(.link).disabled(shield.checkingForUpdates)
+                if let message = shield.updateMessage {
+                    Text(message).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+                if let link = shield.updateLink {
+                    Link(L("updateDownload"), destination: link)
+                }
+            }
+
+            Divider()
             HStack {
                 Text(L("local")).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 Spacer()

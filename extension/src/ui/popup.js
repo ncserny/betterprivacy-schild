@@ -1,4 +1,5 @@
 import { GROUPS, loadSettings, redact, selected } from "../redact.js";
+import { DOWNLOAD, checkForUpdate } from "../update.js";
 
 const t = (key, subs) => chrome.i18n.getMessage(key, subs) || key;
 const $ = (id) => document.getElementById(id);
@@ -97,3 +98,15 @@ $("sign-in").addEventListener("click", () => run("signIn"));
 $("key-toggle").addEventListener("click", () => { $("key-row").hidden = !$("key-row").hidden; $("key").focus(); });
 $("key-save").addEventListener("click", () => { const key = $("key").value.trim(); if (key) { $("key").value = ""; run("useKey", { key }); } });
 $("sign-out").addEventListener("click", () => run("signOut"));
+
+// ---- check for updates: one request to GitHub, only on a click ----
+$("update-link").href = DOWNLOAD;
+$("update-check").addEventListener("click", async () => {
+  $("update-check").disabled = true;
+  $("update-link").hidden = true;
+  $("update-note").textContent = t("updateChecking");
+  const u = await checkForUpdate(chrome.runtime.getManifest().version);
+  $("update-check").disabled = false;
+  $("update-note").textContent = !u.ok ? t("updateFailed") : u.newer ? t("updateAvailable", [u.latest, u.current]) : t("upToDate", [u.current]);
+  $("update-link").hidden = !(u.ok && u.newer);
+});

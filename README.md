@@ -19,7 +19,7 @@ This repository holds three ways to use it:
 | **Mac app** | Any app, macOS 13 or later, Apple silicon | Menu bar app: copy, press ⌃⌘V, paste. Also in the Services menu | [`mac/`](mac/) |
 | **Windows app** | Any app, Windows 10 or 11, 64-bit | Notification-area app: copy, press Ctrl+Alt+Shift+V | [`windows/`](windows/) |
 
-> **Status: early versions (0.1.1).** None of the three is in a store yet and the downloads are not signed, so your
+> **Status: early versions (0.1.2).** None of the three is in a store yet and the downloads are not signed, so your
 > system asks before it opens them: [Download](#download) says what to click. They find most personal data, not all
 > of it: read [Not done yet](#not-done-yet) and Tarnkappe's
 > [limits](https://github.com/ncserny/betterprivacy-tarnkappe#limits) before relying on them.
@@ -43,6 +43,10 @@ yet, so Windows shows "Windows protected your PC": click "More info", then "Run 
 **Chrome**: download `BetterPrivacy-chrome-extension.zip` and extract it. Open `chrome://extensions`, switch on
 "Developer mode", click "Load unpacked" and choose the extracted folder. Chrome does not update an extension loaded
 this way; for a new version, replace the folder and click the reload arrow.
+
+All three have a "Check for updates" link: in the Mac app's window, in the Windows app's menu and at the bottom of the
+extension's popup. It asks GitHub for the newest version's number when you click it, and only then, and shows a link
+to the download if there is a newer one. Nothing updates by itself.
 
 Or build them yourself: the sections on each app below say how.
 

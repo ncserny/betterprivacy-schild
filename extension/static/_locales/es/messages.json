@@ -145,5 +145,23 @@
   },
   "rejected": {
     "message": "BetterPrivacy no lo ha aceptado. Revisa la clave o vuelve a iniciar sesión."
+  },
+  "checkUpdates": {
+    "message": "Buscar actualizaciones"
+  },
+  "updateChecking": {
+    "message": "Buscando…"
+  },
+  "upToDate": {
+    "message": "Tienes la versión más reciente ($1)."
+  },
+  "updateAvailable": {
+    "message": "La versión $1 está disponible. Tienes la $2."
+  },
+  "updateDownload": {
+    "message": "Descargar"
+  },
+  "updateFailed": {
+    "message": "La búsqueda no ha funcionado. Inténtalo más tarde."
   }
 }

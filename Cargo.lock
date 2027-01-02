@@ -889,7 +889,7 @@ checksum = "9d6a5ee0111f29595ffb95fc780133e0761a4482075b081b45b35a75aa526078"
 
 [[package]]
 name = "schild-assets"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "sha2",
  "zip",
@@ -897,7 +897,7 @@ dependencies = [
 
 [[package]]
 name = "schild-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "getrandom 0.3.4",
  "native-tls",
@@ -911,7 +911,7 @@ dependencies = [
 
 [[package]]
 name = "schild-windows"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "schild-core",
  "serde_json",

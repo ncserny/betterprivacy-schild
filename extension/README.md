@@ -13,7 +13,7 @@ text gets the same placeholder, so the assistant's answer stays coherent. A noti
     Hi, I am Laura Becker from Hamburg. Call me on +49 171 3920045 or write to laura.becker@nordwind.de.
     Hi, I am [FIRST_NAME_1] [LAST_NAME_1] from Hamburg. Call me on [PHONE_1] or write to [EMAIL_1].
 
-> **Status: early version (0.1.1).** It is not in the Chrome Web Store yet and has been tested on a local test page,
+> **Status: early version (0.1.2).** It is not in the Chrome Web Store yet and has been tested on a local test page,
 > not on each chat site. It finds most personal data, not all of it: read [Not done yet](#not-done-yet) and
 > Tarnkappe's [limits](https://github.com/ncserny/betterprivacy-tarnkappe#limits) before relying on it.
 

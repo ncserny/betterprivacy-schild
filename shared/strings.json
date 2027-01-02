@@ -97,10 +97,10 @@
    "Rue et code postal"
   ],
   "group_numbers": [
-   "Bank, card and ID numbers",
-   "Konto-, Karten- und Ausweisnummern",
-   "Números de cuenta, tarjeta e identidad",
-   "Numéros de compte, de carte et d'identité"
+   "Bank, card and ID numbers, birth dates, passwords",
+   "Konto-, Karten- und Ausweisnummern, Geburtsdaten, Passwörter",
+   "Números de cuenta, tarjeta e identidad, fechas de nacimiento, contraseñas",
+   "Numéros de compte, de carte et d'identité, dates de naissance, mots de passe"
   ],
   "group_companies": [
    "Companies",

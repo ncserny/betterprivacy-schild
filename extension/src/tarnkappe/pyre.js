@@ -9,10 +9,38 @@ const WS = "\\t-\\r\\x1c-\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u2
 const BOUNDARY = `(?:(?<=[${W}])(?![${W}])|(?<![${W}])(?=[${W}]))`;
 const KEEP_ESCAPED = "^$\\.*+?()[]{}|/";
 
+/** "(?i:abc)" with the rest of the pattern case-sensitive: every letter of the group becomes a class of both its
+ *  cases ("[aA][bB][cC]"), since not every browser knows scoped flags. Escapes (\\b, \\s) are left alone. */
+function scopedIgnoreCase(src) {
+  const both = (c) => { const l = c.toLowerCase(), u = c.toUpperCase(); return l === u ? null : l + u; };
+  let out = "", i = 0;
+  while (i < src.length) {
+    if (!src.startsWith("(?i:", i)) { out += src[i++]; continue; }
+    out += "(?:";
+    i += 4;
+    let depth = 1, inClass = false;
+    for (; i < src.length && depth > 0; i++) {
+      const c = src[i];
+      if (c === "\\") { out += c + src[++i]; continue; }
+      if (inClass) {
+        if (c === "]") inClass = false;
+        out += both(c) ?? c;
+        continue;
+      }
+      if (c === "[") inClass = true;
+      else if (c === "(") depth++;
+      else if (c === ")") depth--;
+      const pair = both(c);
+      out += pair ? `[${pair}]` : c;
+    }
+  }
+  return out;
+}
+
 export function translate(src) {
   let ignoreCase = false;
   if (src.startsWith("(?i)")) { src = src.slice(4); ignoreCase = true; }
-  if (src.includes("(?i:")) { src = src.replaceAll("(?i:", "(?:"); if (!ignoreCase) throw new Error("scoped (?i:) without a global flag"); }
+  if (src.includes("(?i:")) src = ignoreCase ? src.replaceAll("(?i:", "(?:") : scopedIgnoreCase(src);
   // [^\W\d_...]: a word character that is no digit and no underscore, that is, a letter. Further characters in the
   // class ("'", "-") are not word characters anyway.
   src = src.replace(/\[\^\\W\\d_([^\]\\\p{L}\p{N}]*)\]/gu, "\\p{L}");
@@ -61,6 +89,8 @@ export const finditer = (re, text) => text.matchAll(re);
 const HAS_UPPER = /\p{Uppercase}/u, HAS_LOWER = /\p{Lowercase}/u, HAS_TITLE = /\p{Lt}/u;
 export const isUpper = (s) => HAS_UPPER.test(s) && !HAS_LOWER.test(s) && !HAS_TITLE.test(s);
 export const isLower = (s) => HAS_LOWER.test(s) && !HAS_UPPER.test(s) && !HAS_TITLE.test(s);
+/** str.istitle() for a word of letters only: an upper-case letter, then lower-case ones. */
+export const isTitle = (s) => s.length > 0 && isUpper(s[0]) && (s.length === 1 || isLower(s.slice(1)));
 export const isDigits = (s) => /^\p{Nd}+$/u.test(s);
 export const isSpace = (c) => new RegExp(`^[${WS}]+$`, "u").test(c);
 const WS_SPLIT = new RegExp(`[${WS}]+`, "u");

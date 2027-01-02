@@ -234,7 +234,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -889,7 +889,7 @@ checksum = "9d6a5ee0111f29595ffb95fc780133e0761a4482075b081b45b35a75aa526078"
 
 [[package]]
 name = "schild-assets"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "sha2",
  "zip",
@@ -897,7 +897,7 @@ dependencies = [
 
 [[package]]
 name = "schild-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "getrandom 0.3.4",
  "native-tls",
@@ -911,7 +911,7 @@ dependencies = [
 
 [[package]]
 name = "schild-windows"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "schild-core",
  "serde_json",
@@ -1109,7 +1109,7 @@ dependencies = [
 [[package]]
 name = "tarnkappe"
 version = "0.1.0"
-source = "git+https://github.com/ncserny/betterprivacy-tarnkappe?rev=c93ca5b8dba75af700c6f63c66721223ceb1eab5#c93ca5b8dba75af700c6f63c66721223ceb1eab5"
+source = "git+https://github.com/ncserny/betterprivacy-tarnkappe?rev=b583a086f3edfd505a067a2dcf8edb4c143b2e6b#b583a086f3edfd505a067a2dcf8edb4c143b2e6b"
 dependencies = [
  "axum",
  "crc32fast",
@@ -1130,7 +1130,7 @@ dependencies = [
  "getrandom 0.4.4",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]

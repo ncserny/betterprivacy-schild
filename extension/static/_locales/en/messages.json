@@ -27,7 +27,7 @@
     "message": "Street and postcode"
   },
   "group_numbers": {
-    "message": "Bank, card and ID numbers"
+    "message": "Bank, card and ID numbers, birth dates, passwords"
   },
   "group_companies": {
     "message": "Companies"

@@ -37,7 +37,8 @@ pub fn group_of(kind: &str) -> Option<usize> {
         "PERSON" => 0,
         "EMAIL" | "PHONE" => 1,
         "STREET" | "ZIP" => 2,
-        "IBAN" | "CREDIT_CARD" | "NATIONAL_ID" | "TAX_ID" | "VEHICLE_ID" | "IP_ADDRESS" => 3,
+        "IBAN" | "CREDIT_CARD" | "NATIONAL_ID" | "TAX_ID" | "VEHICLE_ID" | "IP_ADDRESS" | "DATE_OF_BIRTH" | "LICENSE_PLATE"
+        | "CUSTOMER_ID" | "CREDENTIAL" => 3,
         "ORG" => 4,
         "LOCATION" => 5,
         _ => return None,
@@ -230,7 +231,8 @@ mod tests {
 
     #[test]
     fn every_tarnkappe_type_has_a_group() {
-        for kind in ["PERSON", "ORG", "LOCATION", "STREET", "ZIP", "EMAIL", "PHONE", "IBAN", "CREDIT_CARD", "IP_ADDRESS", "NATIONAL_ID", "TAX_ID", "VEHICLE_ID"] {
+        for kind in ["PERSON", "ORG", "LOCATION", "STREET", "ZIP", "EMAIL", "PHONE", "IBAN", "CREDIT_CARD", "IP_ADDRESS", "NATIONAL_ID", "TAX_ID", "VEHICLE_ID",
+            "DATE_OF_BIRTH", "LICENSE_PLATE", "CUSTOMER_ID", "CREDENTIAL"] {
             assert!(group_of(kind).is_some(), "{kind}");
         }
     }

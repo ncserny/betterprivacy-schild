@@ -5,7 +5,10 @@ export const GROUPS = {
   names: ["FIRST_NAME", "LAST_NAME", "PERSON"],
   contact: ["EMAIL", "PHONE"],
   addresses: ["STREET", "ZIP"],
-  numbers: ["IBAN", "CREDIT_CARD", "NATIONAL_ID", "IP_ADDRESS"],
+  numbers: [
+    "IBAN", "CREDIT_CARD", "NATIONAL_ID", "IP_ADDRESS", "TAX_ID", "VEHICLE_ID", "DATE_OF_BIRTH", "LICENSE_PLATE", "CUSTOMER_ID",
+    "CREDENTIAL",
+  ],
   companies: ["ORGANIZATION"],
   places: ["LOCATION"],
 };

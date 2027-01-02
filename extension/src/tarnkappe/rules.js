@@ -3,7 +3,7 @@
 // Tarnkappe release can be followed function by function.
 import { findPhones } from "./phone.js";
 import P from "./patterns.json" with { type: "json" };
-import { count, digitCount, finditer, isDigits, isLower, py, rstrip, split, strip, test } from "./pyre.js";
+import { count, digitCount, finditer, isDigits, isLower, isTitle, isUpper, py, rstrip, split, strip, test } from "./pyre.js";
 
 const R = Object.fromEntries(Object.entries(P.re).map(([k, v]) => [k, py(v.source, { ignoreCase: v.ignoreCase })]));
 const S = Object.fromEntries(Object.entries(P.sets).map(([k, v]) => [k, new Set(v)]));
@@ -17,6 +17,12 @@ const USERNAME_FULL = py(P.re.USERNAME.source, { anchor: "full" });
 const YEAR_FULL = py(P.re.YEAR.source, { anchor: "full" });
 const DATE_FULL = py(String.raw`(?:19|20)\d\d[-./]\d\d?[-./]\d\d?|\d\d?[-./]\d\d?[-./](?:19|20)?\d\d`, { anchor: "full" });
 const LAW_NUMBER_FULL = py(String.raw`[1-9]\d{0,2}/(?:19|20)\d\d`, { anchor: "full" });
+const FULL_DATE = py(String.raw`[0-3]?\d([./-])[01]?\d\1(?:19|20)\d\d`, { anchor: "full" });
+const ID_LABEL_AFTER_AT_START = py(P.re.ID_LABEL_AFTER.source, { anchor: "start" });
+const ID_LABEL_FULL = py(P.re.ID_LABEL.source, { anchor: "full" });
+const PLATE_YEAR = / (?:19|20)\d\d$/;
+const HAS_WORD_CHAR = /[\p{L}\p{N}_]/u, HAS_DIGIT = /\p{Nd}/u, HAS_LETTER = /\p{L}/u;
+const LETTERS_ONLY = /^\p{L}+$/u, MASKED = /^[xX*•.]+$/, PIN = /^\p{Nd}{4,8}$/u, HEX_GROUP = /^[0-9A-Fa-f]{1,4}$/;
 const DOTTED_ZIP_FULL = /^\d{2}\.\d{3}$/;
 const DASH_BETWEEN = py(String.raw`\s[–—]\s`);
 const TWO_LETTERS = /\p{L}{2}/u;
@@ -63,7 +69,133 @@ function bceOk(s) {
   return d.length === 10 && 97 - (Number(d.slice(0, 8)) % 97) === Number(d.slice(8));
 }
 
+function rvnrOk(s) {
+  s = s.replaceAll(" ", "");
+  const day = Number(s.slice(2, 4)), month = Number(s.slice(4, 6));
+  if (!(day >= 1 && day <= 31 && month >= 1 && month <= 12)) return false;
+  const digits = s.slice(0, 8) + String(s.charCodeAt(8) - 64).padStart(2, "0") + s.slice(9, 11);
+  const weights = [2, 1, 2, 5, 7, 1, 2, 1, 2, 1, 2, 1];
+  let total = 0;
+  for (let i = 0; i < weights.length; i++) { const x = Number(digits[i]) * weights[i]; total += Math.floor(x / 10) + (x % 10); }
+  return total % 10 === Number(s[11]);
+}
+function svnrOk(s) {
+  const d = digitsOf(s);
+  if (d.length !== 10) return false;
+  const day = d[4] * 10 + d[5], month = d[6] * 10 + d[7];
+  if (!(day >= 1 && day <= 31 && month >= 1 && month <= 12)) return false;
+  const body = d.slice(0, 3).concat(d.slice(4)), weights = [3, 7, 9, 5, 8, 4, 2, 1, 6];
+  return body.reduce((sum, x, i) => sum + x * weights[i], 0) % 11 === d[3];
+}
+/** Check digit of ISO 7064 MOD 11,10, used by the German tax ID and VAT number. */
+function mod1110(digits) {
+  let p = 10;
+  for (const c of digits) p = (((Number(c) + p) % 10 || 10) * 2) % 11;
+  return (11 - p) % 10;
+}
+function steueridOk(s) {
+  s = s.replace(/\D/g, "");
+  const seen = {};
+  for (const c of s.slice(0, 10)) seen[c] = (seen[c] || 0) + 1;
+  const counts = Object.values(seen).sort((x, y) => x - y);
+  return s.length === 11 && (counts.at(-1) === 2 || counts.at(-1) === 3) && counts.slice(0, -1).every((n) => n === 1)
+    && mod1110(s.slice(0, 10)) === Number(s[10]);
+}
+function vatOk(s) {
+  s = s.replaceAll(" ", "");
+  if (s.startsWith("DE")) return s[2] !== "0" && mod1110(s.slice(2, 10)) === Number(s[10]);
+  const d = Array.from(s.slice(3), Number);            // Austria: ATU + 8 digits
+  const even = d[0] + d[2] + d[4] + d[6];
+  const odd = [d[1], d[3], d[5]].reduce((sum, x) => sum + Math.floor(x / 5) + ((x * 2) % 10), 0);
+  return (10 - ((even + odd + 4) % 10)) % 10 === d[7];
+}
+function vat2Ok(s) {
+  const d = s.replace(/\D/g, "");
+  if (s.startsWith("FR")) return (12 + 3 * mod(d.slice(2), 97)) % 97 === Number(d.slice(0, 2));   // key from the SIREN
+  const weights = [5, 4, 3, 2, 7, 6, 5, 4];                                                           // Switzerland: mod 11
+  const r = 11 - (weights.reduce((sum, w, i) => sum + Number(d[i]) * w, 0) % 11);
+  return (r === 11 ? 0 : r) === Number(d[8]);
+}
+const vinOk = (s) => /[A-Z]/.test(s.slice(0, 3)) && Array.from(s).filter((c) => HAS_LETTER.test(c)).length >= 2;
+/** ipaddress.IPv6Address for what IPV6_RE can match: hex groups and colons, at most one "::". */
+function ipv6Ok(s) {
+  if (!/[0-9]/.test(s)) return false;                   // "dead::beef", "a::b" in code
+  const halves = s.split("::");
+  if (halves.length > 2) return false;
+  const groups = (h) => (h === "" ? [] : h.split(":"));
+  const head = groups(halves[0]), tail = halves.length === 2 ? groups(halves[1]) : [];
+  if (![...head, ...tail].every((g) => HEX_GROUP.test(g))) return false;
+  return halves.length === 2 ? head.length + tail.length <= 7 : head.length === 8;
+}
+function idcardOk(s) {
+  const value = (c) => (c >= "0" && c <= "9" ? Number(c) : c.charCodeAt(0) - 55);
+  let sum = 0;
+  for (let i = 0; i < 9; i++) sum += value(s[i]) * [7, 3, 1][i % 3];
+  return sum % 10 === Number(s[9]);
+}
+
 const end = (m) => m.index + m[0].length;
+const apart = (spans) => (a, b) => spans.every(([x, y]) => b <= x || a >= y);
+
+/** German tax identification number, German, Austrian, French and Swiss VAT numbers (check digit verified) and the
+ *  German tax number after its keyword. A tax ID written as eleven plain digits counts only after a keyword. */
+export function taxIdSpans(text) {
+  const out = [];
+  for (const m of finditer(R.STEUERID_RE, text)) {
+    if (steueridOk(m[0]) && (!isDigits(m[0]) || test(R.STEUERID_CUE, text.slice(Math.max(0, m.index - 40), m.index)))) out.push([m.index, end(m)]);
+  }
+  for (const m of finditer(R.VAT_RE, text)) if (vatOk(m[0])) out.push([m.index, end(m)]);
+  for (const m of finditer(R.VAT2_RE, text)) if (vat2Ok(m[0])) out.push([m.index, end(m)]);
+  for (const m of finditer(R.STEUERNR_RE, text)) out.push(m.indices[1]);
+  return out;
+}
+
+/** German identity card and passport numbers with a valid check digit, and any document number with a digit right
+ *  after "Reisepass", "passport", "Führerschein" and the like. */
+export function documentSpans(text) {
+  const out = [];
+  for (const m of finditer(R.IDCARD_RE, text)) if (idcardOk(m[0]) && digitCount(m[0]) >= 3) out.push([m.index, end(m)]);
+  for (const m of finditer(R.DOC_RE, text)) if (HAS_DIGIT.test(m[1])) out.push(m.indices[1]);
+  return out;
+}
+
+export function plateSpans(text) {
+  const out = [];
+  for (const m of finditer(R.PLATE_DE_RE, text)) {      // "MPI-MF 1965": four digits that read as a year
+    if (!S.NOT_A_DISTRICT.has(m[1]) && !PLATE_YEAR.test(m[0])) out.push([m.index, end(m)]);
+  }
+  for (const m of finditer(R.PLATE_FR_RE, text)) out.push([m.index, end(m)]);
+  for (const m of finditer(R.PLATE_CUE_RE, text)) out.push(m.indices[1]);
+  return out;
+}
+
+export function credentialSpans(text) {
+  const out = [];
+  for (const m of finditer(R.SECRET_RE, text)) out.push([m.index, end(m)]);
+  for (const m of finditer(R.CREDENTIAL_RE, text)) {
+    const key = m[1].toLowerCase(), sep = Boolean(m[2]);
+    let [a, b] = m.indices[3];
+    while (b > a && ".,;)".includes(text[b - 1])) b--;
+    const v = text.slice(a, b);
+    if (v.length < 3 || S.NOT_A_SECRET.has(v.toLowerCase()) || !HAS_WORD_CHAR.test(v) || MASKED.test(v) || v.includes("://")) continue;
+    const plain = LETTERS_ONLY.test(v) && (isLower(v) || isTitle(v));     // an ordinary word
+    let ok;
+    if (["pin", "puk", "tan"].includes(key)) ok = PIN.test(v);
+    else if (["secret", "token", "zugangscode", "access code"].includes(key) || key.includes("key") || key.includes("client")) {
+      ok = sep && v.length >= 8 && HAS_DIGIT.test(v);
+    } else if (["benutzername", "username", "userid", "user id", "login", "identifiant", "usuario"].includes(key)) {
+      ok = sep && !isUpper(v[0]);                                          // "Login: Max" is a name, left to the tagger
+    } else ok = v.length >= 4 && (sep || !plain);                           // password words
+    if (ok) out.push([a, b]);
+  }
+  return out;
+}
+
+/** The label of an identifier, or a field label on its own, is not a name: "Steuer" in "Steuer-ID", "TVA". */
+export function identifierLabel(text, s) {
+  const word = text.slice(s.start, s.end);
+  return test(ID_LABEL_AFTER_AT_START, text.slice(s.end)) || test(ID_LABEL_FULL, word) || S.NOT_A_NAME.has(word.toLowerCase());
+}
 
 /** French SIREN/SIRET and Belgian company numbers. Returned only to keep other rules off them. */
 export function companyIdSpans(text) {
@@ -80,11 +212,15 @@ export function companyIdSpans(text) {
   return out;
 }
 
-/** Spanish DNI/NIE, French NIR, Belgian national register number and Swiss AHV number, checksum-verified. */
+/** Spanish DNI/NIE, French NIR, Belgian national register number, Swiss AHV number and the German and Austrian
+ *  social insurance numbers, checksum-verified. */
 export function nationalIdSpans(text) {
   const out = [];
-  for (const [rx, ok] of [[R.DNI_RE, dniOk], [R.NIR_RE, nirOk], [R.AHV_RE, ahvOk]]) {
+  for (const [rx, ok] of [[R.DNI_RE, dniOk], [R.NIR_RE, nirOk], [R.AHV_RE, ahvOk], [R.RVNR_RE, rvnrOk]]) {
     for (const m of finditer(rx, text)) if (ok(m[0])) out.push([m.index, end(m)]);
+  }
+  for (const m of finditer(R.SVNR_RE, text)) {
+    if (svnrOk(m[0]) && (!isDigits(m[0]) || test(R.SVNR_CUE, text.slice(Math.max(0, m.index - 40), m.index)))) out.push([m.index, end(m)]);
   }
   for (const m of finditer(R.NRN_RE, text)) {
     const plain = isDigits(m[0]);
@@ -102,10 +238,26 @@ export function regexSpans(text, regions = P.const.PHONE_REGIONS) {
   for (const m of finditer(R.IBAN_RE, text)) if (ibanOk(m[0])) out.push(["IBAN", m.index, end(m)]);
   let ids = nationalIdSpans(text);
   for (const [a, b] of ids) out.push(["NATIONAL_ID", a, b]);
-  ids = ids.concat(companyIdSpans(text));        // from here on: no phone or card inside an ID number
+  const tax = taxIdSpans(text).filter(([a, b]) => apart(ids)(a, b));
+  for (const [a, b] of tax) out.push(["TAX_ID", a, b]);
+  ids = ids.concat(tax, companyIdSpans(text));   // from here on: no phone or card inside an ID number
+  for (const m of finditer(R.VIN_RE, text)) if (vinOk(m[0])) out.push(["VEHICLE_ID", m.index, end(m)]);
+  for (const [a, b] of documentSpans(text)) if (apart(ids)(a, b)) out.push(["NATIONAL_ID", a, b]);
+  for (const m of finditer(R.BIRTH_RE, text)) out.push(["DATE_OF_BIRTH", ...m.indices[1]]);
+  for (const [a, b] of plateSpans(text)) out.push(["LICENSE_PLATE", a, b]);
+  // "Identifiant : 12345678Z" stays an ID
+  const known = out.filter(([t]) => t !== "PHONE" && t !== "CREDIT_CARD").map(([, a, b]) => [a, b]);
+  for (const [a, b] of credentialSpans(text)) if (apart(known)(a, b)) out.push(["CREDENTIAL", a, b]);
+  const taken = out.map(([, a, b]) => [a, b]);
+  for (const m of finditer(R.CUSTOMER_RE, text)) {   // a number that is already something else keeps that type
+    const [a, b] = m.indices[1];
+    if (HAS_DIGIT.test(m[1]) && apart(taken)(a, b)) out.push(["CUSTOMER_ID", a, b]);
+  }
+  ids = ids.concat(out.filter(([t]) => ["NATIONAL_ID", "DATE_OF_BIRTH", "CUSTOMER_ID", "CREDENTIAL"].includes(t)).map(([, a, b]) => [a, b]));
   const notId = (a, b) => ids.every(([x, y]) => b <= x || a >= y);
   for (const m of finditer(R.CARD_RE, text)) if (luhn(m[0]) && notId(m.index, end(m))) out.push(["CREDIT_CARD", m.index, end(m)]);
   for (const m of finditer(R.IPV4_RE, text)) out.push(["IP_ADDRESS", m.index, end(m)]);
+  for (const m of finditer(R.IPV6_RE, text)) if (ipv6Ok(m[0])) out.push(["IP_ADDRESS", m.index, end(m)]);
   for (const rx of [R.PHONE_RE, R.PHONE2_RE]) {    // clear formats only; the model covers the rest
     for (const m of finditer(rx, text)) if (digitCount(m[0]) >= 8 && notId(m.index, end(m))) out.push(["PHONE", m.index, end(m)]);
   }
@@ -134,6 +286,8 @@ export function regexSpans(text, regions = P.const.PHONE_REGIONS) {
   }
   // "Ley 34/2002": a law number and its year are not a phone
   out = out.filter(([t, a, b]) => !(t === "PHONE" && test(LAW_NUMBER_FULL, text.slice(a, b))));
+  // a full date is not a phone number: "03.04.2020", "09-10-2001"
+  out = out.filter(([t, a, b]) => !(t === "PHONE" && test(FULL_DATE, text.slice(a, b))));
   return out.map(([type, start, e]) => ({ type, start, end: e, score: 1.0, source: "regex" }));
 }
 

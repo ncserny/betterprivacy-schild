@@ -27,7 +27,7 @@
     "message": "Rue et code postal"
   },
   "group_numbers": {
-    "message": "Numéros de compte, de carte et d'identité"
+    "message": "Numéros de compte, de carte et d'identité, dates de naissance, mots de passe"
   },
   "group_companies": {
     "message": "Entreprises"

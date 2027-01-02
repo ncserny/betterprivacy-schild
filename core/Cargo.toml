@@ -10,8 +10,8 @@ publish.workspace = true
 crate-type = ["rlib", "staticlib"]
 
 [dependencies]
-# The pinned Tarnkappe release (v0.8.3). tools/assets reads this rev and fetches the model files of the same commit.
-tarnkappe = { git = "https://github.com/ncserny/betterprivacy-tarnkappe", rev = "c93ca5b8dba75af700c6f63c66721223ceb1eab5" }
+# The pinned Tarnkappe release (v0.8.4). tools/assets reads this rev and fetches the model files of the same commit.
+tarnkappe = { git = "https://github.com/ncserny/betterprivacy-tarnkappe", rev = "b583a086f3edfd505a067a2dcf8edb4c143b2e6b" }
 # Same version and features as Tarnkappe uses, so that both share one ONNX Runtime.
 ort = { version = "=2.0.0-rc.12", default-features = false, features = ["std", "load-dynamic", "api-24"] }
 serde = { version = "1", features = ["derive"] }

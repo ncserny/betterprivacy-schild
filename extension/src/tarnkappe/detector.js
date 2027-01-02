@@ -5,7 +5,7 @@ import P from "./patterns.json" with { type: "json" };
 import { TYPES, featurize, tokenize, MAX_CHARS } from "./features.js";
 import { finditer, isUpper, py, rstrip, search, test } from "./pyre.js";
 import {
-  PATTERNS as R, SETS as S, companyIdSpans, hasTwoLetters, isLegalFormOnly, isStreet, legalFormSpans, notACompany,
+  PATTERNS as R, SETS as S, companyIdSpans, hasTwoLetters, identifierLabel, isLegalFormOnly, isStreet, legalFormSpans, notACompany,
   regexSpans, zipSpans,
 } from "./rules.js";
 import { Vectors } from "./vectors.js";
@@ -197,7 +197,7 @@ export class Detector {
       }
     }
     const word = (s) => text.slice(s.start, s.end);
-    model = model.filter((s) => hasTwoLetters(word(s)));
+    model = model.filter((s) => hasTwoLetters(word(s)) && !identifierLabel(text, s));
     for (const s of model) if (s.type === "ORG" && isStreet(word(s))) s.type = "STREET";   // a street is an address
     model = model.filter((s) => hasTwoLetters(word(s))             // not just "&", "B" or an emoji
       && !(s.type === "ORG" && isLegalFormOnly(word(s)))             // not "GmbH" alone

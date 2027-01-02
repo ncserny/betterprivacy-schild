@@ -20,7 +20,7 @@ for mod, names in ((detect, None), (scan, ("COMPANY",))):
         if isinstance(value, re.Pattern) and (names is None or name in names):
             out["re"][name] = {"source": value.pattern, "ignoreCase": bool(value.flags & re.I)}
 out["re"]["TOKEN_RE"] = {"source": features.TOKEN_RE.pattern, "ignoreCase": False}
-for name in ("TITLES", "PARTICLES"):
+for name in ("TITLES", "PARTICLES", "NOT_A_DISTRICT", "NOT_A_SECRET", "NOT_A_NAME"):
     out["sets"][name] = sorted(getattr(detect, name))
 for name in ("RISKY", "LEADING", "LEADING_LOWER", "CUT"):
     out["sets"][name] = sorted(getattr(scan, name))

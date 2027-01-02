@@ -39,6 +39,11 @@ My IBAN is [IBAN_1]. Grüße aus München, [PERSON_1]"
     let h = engine.hide("Schöne Grüße 🙂 – schreib an zoë@müller.example oder laura.becker@nordwind.de, bitte.", Groups::DEFAULT).unwrap();
     assert!(h.text.ends_with(" 🙂 – schreib an [EMAIL_1] oder [EMAIL_2], bitte."), "{}", h.text);
 
+    // The kinds Tarnkappe 0.8.4 added are hidden with the other numbers.
+    let h = engine.hide("geb. 12.03.1985, Kennzeichen B-MW 507, Kundennummer: 4711-2234, Passwort: Sommer2024!", Groups::DEFAULT).unwrap();
+    assert_eq!(h.text, "geb. [DATE_OF_BIRTH_1], Kennzeichen [LICENSE_PLATE_1], Kundennummer: [CUSTOMER_ID_1], Passwort: [CREDENTIAL_1]");
+    assert_eq!(h.counts[3], 4);
+
     assert_eq!(engine.hide("", Groups::ALL).unwrap().total, 0);
     assert_eq!(engine.hide("Please summarise the attached report.\r\n", Groups::ALL).unwrap().total, 0);
     assert_eq!(engine.hide(&"a ".repeat(MAX_CHARS), Groups::ALL), Err(Error::TooLong));

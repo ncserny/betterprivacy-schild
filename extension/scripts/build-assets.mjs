@@ -15,7 +15,7 @@ import { hash53 } from "../src/tarnkappe/hash.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = "https://github.com/ncserny/betterprivacy-tarnkappe";
-const COMMIT = "369f5bf8a4af44186897d50d17de870053f3893f";   // v0.8.2
+const COMMIT = "b583a086f3edfd505a067a2dcf8edb4c143b2e6b";   // v0.8.4
 const OUT = join(ROOT, "assets");
 
 let src = process.env.TARNKAPPE_DIR;

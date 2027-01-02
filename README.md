@@ -5,7 +5,7 @@
 
 Hides personal data before it is pasted into an AI chat ("Schild" is German for shield). The text is read on your
 device with the [Tarnkappe](https://github.com/ncserny/betterprivacy-tarnkappe) model, and names, email addresses,
-phone numbers, addresses and bank, card and ID numbers are replaced with placeholders. The same text gets the same
+phone numbers, addresses, bank, card and ID numbers, birth dates and passwords are replaced with placeholders. The same text gets the same
 placeholder, so the assistant's answer stays coherent.
 
     Hi, I am Laura Becker from Hamburg. Call me on +49 171 3920045 or write to laura.becker@nordwind.de.
@@ -19,7 +19,7 @@ This repository holds three ways to use it:
 | **Mac app** | Any app, macOS 13 or later, Apple silicon | Menu bar app: copy, press ⌃⌘V, paste. Also in the Services menu | [`mac/`](mac/) |
 | **Windows app** | Any app, Windows 10 or 11, 64-bit | Notification-area app: copy, press Ctrl+Alt+Shift+V | [`windows/`](windows/) |
 
-> **Status: early versions (0.1.0).** None of the three is in a store yet and the downloads are not signed, so your
+> **Status: early versions (0.1.1).** None of the three is in a store yet and the downloads are not signed, so your
 > system asks before it opens them: [Download](#download) says what to click. They find most personal data, not all
 > of it: read [Not done yet](#not-done-yet) and Tarnkappe's
 > [limits](https://github.com/ncserny/betterprivacy-tarnkappe#limits) before relying on them.
@@ -115,7 +115,8 @@ See [`extension/`](extension/README.md).
 The desktop apps and the extension do not find exactly the same things. The extension ports Tarnkappe's Python
 detector, which splits names into `[FIRST_NAME_1]` and `[LAST_NAME_1]` and checks phone numbers with libphonenumber.
 The desktop apps use Tarnkappe's Rust runtime, which labels a whole name `[PERSON_1]`, uses its own phone rules and
-knows more ID numbers (`TAX_ID`, `VEHICLE_ID`). Tarnkappe's
+differs on a few formats. Both follow Tarnkappe 0.8.4 and know the same types, among them birth dates, licence plates,
+customer numbers and passwords. Tarnkappe's
 [Rust notes](https://github.com/ncserny/betterprivacy-tarnkappe/tree/main/rust#known-gaps) list the differences.
 
 The model takes about 0.2 seconds to load and 150 MB of memory. The desktop apps load it on first use and let it go

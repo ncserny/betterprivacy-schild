@@ -6,14 +6,14 @@
 A browser extension that hides personal data before it is pasted into an AI chat ("Schild" is German for shield).
 When you paste text into ChatGPT, Claude, Gemini, Copilot and similar sites, the extension reads it with the
 [Tarnkappe](https://github.com/ncserny/betterprivacy-tarnkappe) model inside the browser and replaces names, email
-addresses, phone numbers, addresses and bank, card and ID numbers with placeholders such as `[LAST_NAME_1]`. The same
+addresses, phone numbers, addresses, bank, card and ID numbers, birth dates and passwords with placeholders such as `[LAST_NAME_1]`. The same
 text gets the same placeholder, so the assistant's answer stays coherent. A notice says what was hidden and offers
 "Paste original".
 
     Hi, I am Laura Becker from Hamburg. Call me on +49 171 3920045 or write to laura.becker@nordwind.de.
     Hi, I am [FIRST_NAME_1] [LAST_NAME_1] from Hamburg. Call me on [PHONE_1] or write to [EMAIL_1].
 
-> **Status: early version (0.1.0).** It is not in the Chrome Web Store yet and has been tested on a local test page,
+> **Status: early version (0.1.1).** It is not in the Chrome Web Store yet and has been tested on a local test page,
 > not on each chat site. It finds most personal data, not all of it: read [Not done yet](#not-done-yet) and
 > Tarnkappe's [limits](https://github.com/ncserny/betterprivacy-tarnkappe#limits) before relying on it.
 

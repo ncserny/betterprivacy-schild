@@ -5,6 +5,7 @@
 //! links the crate directly. Nothing here touches the network or the disk, apart from reading the model files.
 pub mod account;
 pub mod ffi;
+pub mod update;
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};

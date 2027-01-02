@@ -187,7 +187,7 @@ impl Error {
     }
 }
 
-fn agent() -> Result<ureq::Agent, Error> {
+pub(crate) fn agent() -> Result<ureq::Agent, Error> {
     let tls = native_tls::TlsConnector::new().map_err(|e| Error::Offline(e.to_string()))?;
     Ok(ureq::AgentBuilder::new()
         .tls_connector(Arc::new(tls))

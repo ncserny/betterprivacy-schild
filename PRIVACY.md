@@ -34,7 +34,14 @@ On your device, and nowhere else:
 None of the three has analytics or error reporting, and nothing is downloaded after installation: the model files
 are inside the app or extension.
 
-Without an account, no request is made at all.
+Without an account, no request is made on its own. One is made when you click "Check for updates":
+
+| When | Request | What it contains |
+|---|---|---|
+| You click "Check for updates" | `api.github.com/repos/ncserny/betterprivacy-schild/releases/latest` | Nothing about you or your texts. GitHub sees your IP address and the time, as for any request. The desktop apps also name themselves and their version (`betterprivacy-schild/0.1.2`); the extension sends what your browser sends to any site |
+
+The answer is the newest version's number. Nothing is downloaded or installed: if there is a newer version, you get a
+link to the download page. None of the three checks for updates by itself.
 
 With an account, these are made, all to BetterPrivacy:
 
@@ -49,7 +56,8 @@ you checked, how often, or in which app you pasted. If charging per use is switc
 version will send the number of details hidden, never the text, and this page will say so first.
 
 The link "See where your data is public" in the extension's popup and "See plans" in the apps open betterprivacy.me
-in your browser when you click them.
+in your browser when you click them. "Download", shown after an update check found a newer version, opens the
+releases page on github.com.
 
 ## Permissions
 
@@ -85,5 +93,6 @@ presses Ctrl+V for you.
   (the notice says so each time).
 
 You can check all of this in the source: `extension/src/content.js` (the paste), `extension/src/account.js` and
-`core/src/account.rs` (every request), `mac/Sources/BetterPrivacy/Shield.swift` and `windows/src/app.rs` (the
+`core/src/account.rs` (every request to BetterPrivacy), `extension/src/update.js` and `core/src/update.rs` (the
+update check), `mac/Sources/BetterPrivacy/Shield.swift` and `windows/src/app.rs` (the
 clipboard), and `extension/static/manifest.json` (the extension's permissions).

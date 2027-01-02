@@ -76,6 +76,23 @@ public final class Engine: @unchecked Sendable {
     public func unload() { schild_unload(pointer) }
 }
 
+/// "Check for updates": which release is the newest. Nothing is downloaded.
+public struct Update: Decodable, Equatable {
+    public let ok: Bool
+    /// This app's version.
+    public let current: String
+    /// The newest release's version; nil when the check failed.
+    public let latest: String?
+    public let newer: Bool?
+    /// The page to download the newest version from.
+    public let url: String
+
+    /// Asks GitHub. Blocks for up to 15 seconds.
+    public static func check() -> Update {
+        decode(schild_update_check(), as: Update.self) ?? Update(ok: false, current: "", latest: nil, newer: nil, url: "")
+    }
+}
+
 /// The free monthly allowance and the BetterPrivacy account behind it.
 public enum Account {
     public enum Gate: String, Decodable { case paid, free, limit }

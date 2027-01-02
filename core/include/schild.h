@@ -54,4 +54,10 @@ char *schild_account_sign_in(const char *app);
 // Store both strings again. With the error "rejected" the app forgets the credentials.
 char *schild_account_check(const char *credentials, const char *state);
 
+// ---- "Check for updates" ----
+// Asks GitHub for the newest release (blocks up to 15 s; call it off the main thread). Nothing is downloaded.
+//   {"ok":true,"current":"0.1.1","latest":"0.1.2","newer":true,"url":"…"}
+//   {"ok":false,"error":"offline"|"unexpected","message":"…","current":"0.1.1","url":"…"}
+char *schild_update_check(void);
+
 #endif

@@ -2,6 +2,7 @@
 //! keeps things (settings in the registry under HKCU, the sign-in in Credential Manager).
 use crate::strings::{SHORTCUT, Strings};
 use schild_core::account::{self, Credentials, Endpoints, Gate, State};
+use schild_core::update::{self, Update};
 use schild_core::{Engine, Error, GROUPS, Groups, Hidden};
 use std::cell::RefCell;
 use std::path::PathBuf;
@@ -59,6 +60,7 @@ const CMD_USE_KEY: usize = 6;
 const CMD_SIGN_OUT: usize = 7;
 const CMD_PLANS: usize = 8;
 const CMD_QUIT: usize = 9;
+const CMD_UPDATE: usize = 10;
 const CMD_GROUP: usize = 100; // + the group's index
 
 /// What a click on the notification does.
@@ -67,6 +69,8 @@ enum Click {
     Nothing,
     Restore,
     SignIn,
+    /// Opens the page with the newest version.
+    Download,
 }
 
 /// What a background thread found out.
@@ -74,6 +78,8 @@ enum Answer {
     SignedIn(Result<Credentials, account::Error>),
     /// The plan check: the credentials (perhaps renewed), the state it wrote, and how it went.
     Checked(Credentials, State, Result<(), account::Error>),
+    /// "Check for updates".
+    Update(Result<Update, account::Error>),
 }
 static ANSWER: Mutex<Vec<Answer>> = Mutex::new(Vec::new());
 
@@ -91,6 +97,7 @@ struct App {
     original: Option<String>,
     click: Click,
     signing_in: bool,
+    checking_update: bool,
     hotkey: bool,
     /// How often TIMER_PASTE has waited for the shortcut's keys to be let go.
     paste_waits: u32,
@@ -446,6 +453,40 @@ impl App {
         self.click = Click::Nothing;
     }
 
+    // ---- updates ----
+
+    /// Asks GitHub for the newest release, without holding up the menu. Only when the person chooses it.
+    fn check_for_updates(&mut self) {
+        if self.checking_update {
+            return;
+        }
+        self.checking_update = true;
+        let hwnd = self.hwnd as usize;
+        std::thread::spawn(move || {
+            let result = update::check(update::LATEST);
+            ANSWER.lock().unwrap_or_else(|e| e.into_inner()).push(Answer::Update(result));
+            unsafe { PostMessageW(hwnd as HWND, WM_ACCOUNT, 0, 0) };
+        });
+    }
+
+    fn update_checked(&mut self, result: Result<Update, account::Error>) {
+        self.checking_update = false;
+        match result {
+            Ok(u) if u.newer => {
+                let (title, body) = (self.t("updateAvailable", &[&u.latest, &u.current]), self.t("updateClick", &[]));
+                self.notify(&title, &body, Click::Download);
+            }
+            Ok(u) => {
+                let body = self.t("upToDate", &[&u.current]);
+                self.notify("BetterPrivacy", &body, Click::Nothing);
+            }
+            Err(_) => {
+                let body = self.t("updateFailed", &[]);
+                self.notify("BetterPrivacy", &body, Click::Nothing);
+            }
+        }
+    }
+
     // ---- account ----
 
     fn sign_in(&mut self) {
@@ -545,6 +586,7 @@ impl App {
                     }
                 }
                 Answer::Checked(credentials, state, result) => self.checked(credentials, state, result),
+                Answer::Update(result) => self.update_checked(result),
             }
         }
     }
@@ -592,6 +634,7 @@ impl App {
                 add(menu, CMD_USE_KEY, 0, &self.t("useKeyFromClipboard", &[]));
             }
             AppendMenuW(menu, MF_SEPARATOR, 0, null());
+            add(menu, CMD_UPDATE, if self.checking_update { MF_GRAYED } else { 0 }, &self.t("checkUpdates", &[]));
             add(menu, CMD_QUIT, 0, &self.t("quit", &[]));
             menu
         }
@@ -620,6 +663,7 @@ impl App {
             }
             CMD_SIGN_OUT => self.sign_out(),
             CMD_PLANS => open_url(PLANS),
+            CMD_UPDATE => self.check_for_updates(),
             CMD_QUIT => unsafe { PostQuitMessage(0) },
             id if (CMD_GROUP..CMD_GROUP + GROUPS.len()).contains(&id) => {
                 self.groups ^= 1 << (id - CMD_GROUP);
@@ -665,6 +709,7 @@ unsafe extern "system" fn window_proc(hwnd: HWND, message: u32, wparam: WPARAM, 
                 with_app(|app| match app.click {
                     Click::Restore => app.restore(),
                     Click::SignIn => app.sign_in(),
+                    Click::Download => open_url(update::DOWNLOAD),
                     Click::Nothing => {}
                 });
             }
@@ -731,6 +776,7 @@ pub fn run() {
             original: None,
             click: Click::Nothing,
             signing_in: false,
+            checking_update: false,
             hotkey: RegisterHotKey(hwnd, 1, MOD_CONTROL | MOD_ALT | MOD_SHIFT | MOD_NOREPEAT, u32::from(b'V')) != 0,
             paste_waits: 0,
             taskbar_created: RegisterWindowMessageW(wide("TaskbarCreated").as_ptr()),

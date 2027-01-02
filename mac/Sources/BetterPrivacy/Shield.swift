@@ -27,6 +27,10 @@ final class Shield: ObservableObject {
     @Published private(set) var connected: Bool
     @Published private(set) var signingIn = false
     @Published var accountMessage: String?
+    @Published private(set) var updateMessage: String?
+    /// The download page, once a newer version was found.
+    @Published private(set) var updateLink: URL?
+    @Published private(set) var checkingForUpdates = false
     @Published var canRestore = false
     @Published var hotKeyRegistered = true
 
@@ -192,6 +196,32 @@ final class Shield: ObservableObject {
         set {
             objectWillChange.send()
             do { try newValue ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister() } catch { NSSound.beep() }
+        }
+    }
+
+    // ---- updates ----
+
+    /// Asks GitHub for the newest release. Only when the person clicks: the app never checks on its own.
+    func checkForUpdates() {
+        guard !checkingForUpdates else { return }
+        checkingForUpdates = true
+        updateMessage = L("updateChecking")
+        updateLink = nil
+        Task.detached {
+            let update = Update.check()
+            await MainActor.run {
+                self.checkingForUpdates = false
+                guard update.ok, let latest = update.latest else {
+                    self.updateMessage = L("updateFailed")
+                    return
+                }
+                if update.newer == true {
+                    self.updateMessage = L("updateAvailable", latest, update.current)
+                    self.updateLink = URL(string: update.url)
+                } else {
+                    self.updateMessage = L("upToDate", update.current)
+                }
+            }
         }
     }
 

@@ -31,6 +31,16 @@ final class SchildKitTests: XCTestCase {
         guard case .failure(.model) = engine.hide("Laura Becker", groups: 1) else { return XCTFail("expected an error") }
     }
 
+    func testUpdateAnswerIsRead() throws {
+        let found = try JSONDecoder().decode(Update.self, from: Data(#"{"ok":true,"current":"0.1.1","latest":"0.1.2","newer":true,"url":"https://example.org"}"#.utf8))
+        XCTAssertEqual(found.latest, "0.1.2")
+        XCTAssertEqual(found.newer, true)
+        let failed = try JSONDecoder().decode(Update.self, from: Data(#"{"ok":false,"error":"offline","message":"x","current":"0.1.1","url":"https://example.org"}"#.utf8))
+        XCTAssertFalse(failed.ok)
+        XCTAssertNil(failed.latest)
+        XCTAssertEqual(failed.current, "0.1.1")
+    }
+
     func testAllowance() {
         var state = ""
         var status = Account.status(state: state)

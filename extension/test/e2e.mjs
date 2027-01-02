@@ -170,6 +170,25 @@ assert.equal(new URL(page.url()).search, "?utm_source=newsletter&id=7");
 assert.equal(requests.at(-1).gpc, undefined);
 ok("both extras switch off again");
 
+const { version } = JSON.parse(readFileSync(join(ROOT, "static/manifest.json"), "utf8"));
+// 13. check for updates: one request, only on a click, answered here in place of GitHub
+const asked = [];
+await popup.route("https://api.github.com/**", (route) => {
+  asked.push(route.request().url());
+  route.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ tag_name: asked.length === 1 ? "v99.0.0" : `v${version}` }) });
+});
+await popup.bringToFront();
+assert.equal(asked.length, 0, "no update check before the click");
+await popup.click("#update-check");
+await popup.waitForSelector("#update-link:not([hidden])");
+assert.equal(await popup.textContent("#update-note"), `Version 99.0.0 is available. You have ${version}.`);
+assert.equal(await popup.getAttribute("#update-link", "href"), "https://github.com/ncserny/betterprivacy-schild/releases/latest");
+await popup.click("#update-check");
+await popup.waitForFunction(() => !document.getElementById("update-check").disabled);
+assert.equal(await popup.textContent("#update-note"), `You have the newest version (${version}).`);
+assert.deepEqual(asked, Array(2).fill("https://api.github.com/repos/ncserny/betterprivacy-schild/releases/latest"));
+ok("check for updates: a newer version gets a download link, the same version does not");
+
 assert.deepEqual(errors, []);
 await context.close();
 server.close();
